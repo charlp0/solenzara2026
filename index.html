@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<title>Solenzara 2026 🌊</title>
+<meta name="description" content="Vacances en Corse — Solenzara, 17 → 24 octobre 2026">
+<!-- Partage WhatsApp / iMessage / réseaux -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solenzara 2026 🌊">
+<meta property="og:description" content="Corse, 17 → 24 octobre — la villa entre Canella & Favone. Vote pour tes idées et remplis le planning de la semaine !">
+<meta property="og:url" content="https://charlp0.github.io/solenzara2026/">
+<meta property="og:image" content="https://charlp0.github.io/solenzara2026/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+/* ══════════════════ DESIGN TOKENS ══════════════════ */
+:root{
+  --sand:#f7f1e8; --sand2:#efe6d8; --card:#fffdf9; --ink:#17242f; --muted:#66727d;
+  --lagoon:#0e7490; --lagoon2:#06b6d4; --terra:#c2571b; --gold:#d9a441;
+  --border:#e7ddcd; --shadow:0 4px 20px rgba(23,36,47,.07);
+  --shadow-lift:0 14px 40px rgba(23,36,47,.14);
+  --r:18px;
+}
+[data-theme="dark"]{
+  --sand:#0b1622; --sand2:#0e1c2b; --card:#132434; --ink:#eef3f6; --muted:#8ea3b4;
+  --lagoon:#22b8d4; --lagoon2:#0e7490; --terra:#e8763a; --gold:#e0b25e;
+  --border:#1f3448; --shadow:0 4px 20px rgba(0,0,0,.35);
+  --shadow-lift:0 14px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',-apple-system,sans-serif;background:var(--sand);color:var(--ink);line-height:1.55;min-height:100vh;transition:background .35s,color .35s;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+.container{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+button{font-family:inherit;cursor:pointer}
+
+/* ══════════════════ HERO ══════════════════ */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:linear-gradient(180deg,#f7b267 0%,#ec9454 12%,#e07a3f 22%,#0e7490 60%,#075e75 100%);
+  padding:64px 20px 150px}
+[data-theme="dark"] .hero{background:linear-gradient(180deg,#2b3d6b 0%,#233458 18%,#0c4a5e 55%,#083a4c 100%)}
+.hero-photo{position:absolute;inset:0;background:url('images/crique.jpg') center 35%/cover no-repeat;opacity:0;transition:opacity 1.2s}
+.hero-photo.loaded{opacity:.42}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.18),transparent 55%)}
+.hero-inner{position:relative;z-index:3;animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;font-weight:600;opacity:.92;animation:heroIn .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{font-size:clamp(46px,9vw,84px);font-weight:900;letter-spacing:-1px;line-height:1.02;margin:10px 0 6px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero .dates{font-size:clamp(15px,2.6vw,19px);font-weight:500;opacity:.95;animation:heroIn .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.sun{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,#fff7d6 0%,#ffd98a 45%,rgba(255,217,138,0) 72%);
+  animation:sunPulse 5s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes sunPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.95}50%{transform:translateX(-50%) scale(1.12);opacity:.75}}
+.boat{position:absolute;bottom:118px;left:0;z-index:2;transform:translateX(-12vw);will-change:transform;
+  animation:sailX 34s linear infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));pointer-events:none}
+.boat .b{font-size:30px;display:inline-block;animation:bob 4s ease-in-out infinite}
+@keyframes sailX{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+.pietra{position:absolute;bottom:96px;left:0;z-index:2;transform:translateX(112vw);will-change:transform;
+  animation:deriveX 47s linear 6s infinite;
+  display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));cursor:pointer}
+.pietra .b{font-size:22px;animation:bob 3.2s ease-in-out infinite;display:inline-block}
+.pietra .lbl{font-family:'Fraunces',serif;font-style:italic;font-size:9px;font-weight:700;color:#fff;opacity:.85;letter-spacing:.5px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+@keyframes deriveX{from{transform:translateX(112vw)}to{transform:translateX(-12vw)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-9px) rotate(9deg)}}
+.waves{position:absolute;bottom:-2px;left:0;width:100%;z-index:2;pointer-events:none}
+.waves svg{display:block;width:200%;height:90px;animation:drift 14s linear infinite}
+.waves.w2 svg{animation-duration:9s;animation-direction:reverse;opacity:.55;height:70px}
+.waves.w3 svg{animation-duration:21s;opacity:.35;height:110px}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* countdown */
+.count{display:flex;gap:10px;justify-content:center;margin-top:26px;animation:heroIn .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.count .unit{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);
+  border-radius:14px;padding:10px 6px;min-width:74px;transition:transform .2s}
+.count .unit:hover{transform:translateY(-3px)}
+.count .num{font-family:'Fraunces',serif;font-size:30px;font-weight:900;line-height:1}
+.count .lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;opacity:.85;margin-top:4px}
+.num.tick{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{40%{transform:scale(1.25)}}
+
+/* crew */
+.crew{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px;animation:heroIn .9s .4s cubic-bezier(.2,.8,.2,1) both}
+.crew .p{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 13px 5px 7px;font-size:13px;font-weight:600;
+  transition:transform .25s,background .25s}
+.crew .p:hover{transform:translateY(-3px) scale(1.05);background:rgba(255,255,255,.28)}
+.crew .a{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.9)}
+
+/* ══════════════════ NAV ══════════════════ */
+.nav{position:sticky;top:0;z-index:900;background:color-mix(in srgb,var(--sand) 78%,transparent);
+  backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);padding:10px 12px;
+  display:flex;gap:6px;justify-content:center;align-items:center}
+.tab{border:none;background:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:9px 16px;
+  border-radius:99px;transition:all .25s;position:relative}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--lagoon);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--lagoon) 45%,transparent)}
+.icon-btn{border:1px solid var(--border);background:var(--card);border-radius:12px;width:38px;height:38px;font-size:16px;
+  transition:transform .2s,box-shadow .2s;flex-shrink:0}
+.icon-btn:hover{transform:translateY(-2px) rotate(12deg);box-shadow:var(--shadow)}
+.sync-pill{font-size:10px;font-weight:700;letter-spacing:.5px;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.sync-pill.ok{background:color-mix(in srgb,#16a34a 14%,transparent);color:#16a34a}
+.sync-pill.off{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--terra)}
+
+/* ══════════════════ SECTIONS / REVEALS ══════════════════ */
+.page{display:none;animation:pageIn .45s cubic-bezier(.2,.8,.2,1)}
+.page.on{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sec-title{font-size:clamp(24px,4.5vw,34px);font-weight:900;margin:40px 0 6px;display:flex;align-items:center;gap:12px}
+.sec-title .bar{display:inline-block;width:38px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lagoon2),var(--lagoon))}
+.sec-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+
+/* ══════════════════ FILTERS ══════════════════ */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;position:sticky;top:108px;z-index:800;
+  background:color-mix(in srgb,var(--sand) 85%,transparent);backdrop-filter:blur(10px);padding:10px 0;border-radius:14px}
+.chip{border:1.5px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;
+  padding:7px 14px;border-radius:99px;transition:all .22s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.chip.on{border-color:var(--chipc,var(--lagoon));background:var(--chipc,var(--lagoon));color:#fff;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--chipc,var(--lagoon)) 40%,transparent)}
+.chip.wx.on{background:var(--gold);border-color:var(--gold);color:#3d2b00}
+
+/* ══════════════════ CARDS ══════════════════ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 16px 13px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:grab;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,opacity .3s;user-select:none}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--cc);
+  transform:scaleX(.25);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow-lift)}
+.card:hover::before{transform:scaleX(1)}
+.card:active{cursor:grabbing}
+.card.dragging{opacity:.35;transform:scale(.96) rotate(1deg)}
+.card.dim{opacity:.22;filter:grayscale(.8);pointer-events:none;transform:scale(.97)}
+.card .emo{font-size:30px;line-height:1;float:right;margin-left:8px;transition:transform .3s}
+.card:hover .emo{transform:scale(1.25) rotate(-8deg)}
+.card h3{font-size:17px;font-weight:700;line-height:1.25;padding-right:4px}
+.card .cat-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cc)}
+.card p{font-size:13px;color:var(--muted);margin:7px 0 9px;clear:both}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--muted)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.badge{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--sand2);border:1px solid var(--border)}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.heart{border:none;background:transparent;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:99px;transition:all .2s}
+.heart:hover{background:color-mix(in srgb,#e11d48 10%,transparent);color:#e11d48;transform:scale(1.08)}
+.heart.mine{color:#e11d48}
+.heart .h-ico{display:inline-block;transition:transform .2s}
+.heart.burst .h-ico{animation:hb .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes hb{30%{transform:scale(1.7) rotate(-12deg)}60%{transform:scale(.85)}}
+.addbtn{border:none;background:color-mix(in srgb,var(--cc) 12%,transparent);color:var(--cc);font-weight:700;font-size:12.5px;
+  padding:7px 13px;border-radius:99px;transition:all .22s}
+.addbtn:hover{background:var(--cc);color:#fff;transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--cc) 40%,transparent)}
+.voters{font-size:10.5px;color:var(--muted);margin-top:6px;min-height:14px}
+
+/* ══════════════════ PLANNING ══════════════════ */
+.plan-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.me-pill{display:flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--border);border-radius:99px;
+  padding:6px 14px 6px 8px;font-weight:700;font-size:13px;transition:all .2s}
+.me-pill:hover{border-color:var(--lagoon);transform:translateY(-2px)}
+.plan-scroll{overflow-x:auto;padding-bottom:18px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.plan-grid{display:flex;gap:12px;min-width:min-content}
+.day{background:var(--card);border:1px solid var(--border);border-radius:var(--r);min-width:230px;width:230px;
+  scroll-snap-align:start;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
+  transition:box-shadow .3s,transform .3s}
+.day.today-ish:hover{transform:translateY(-3px)}
+.day-head{padding:12px 14px 10px;background:linear-gradient(135deg,color-mix(in srgb,var(--lagoon) 14%,var(--card)),var(--card));border-bottom:1px solid var(--border)}
+.day-head .dn{font-family:'Fraunces',serif;font-weight:900;font-size:17px;text-transform:capitalize}
+.day-head .dd{font-size:12px;color:var(--muted);font-weight:600}
+.day-wx{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.slot{padding:8px;min-height:74px;border-bottom:1px dashed var(--border);transition:background .25s}
+.slot:last-of-type{border-bottom:none}
+.slot .sl{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:2px 4px 6px}
+.slot.over{background:color-mix(in srgb,var(--lagoon) 12%,transparent);box-shadow:inset 0 0 0 2px var(--lagoon);border-radius:10px;animation:slotPulse 1s infinite}
+@keyframes slotPulse{50%{background:color-mix(in srgb,var(--lagoon) 20%,transparent)}}
+.pb{background:var(--sand2);border:1px solid var(--border);border-left:4px solid var(--cc,var(--lagoon));border-radius:10px;
+  padding:7px 9px;font-size:12.5px;font-weight:600;margin-bottom:6px;cursor:grab;position:relative;
+  animation:pbIn .35s cubic-bezier(.2,.8,.2,1);transition:transform .2s,box-shadow .2s;line-height:1.3}
+.pb:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+@keyframes pbIn{from{opacity:0;transform:scale(.85) translateY(6px)}to{opacity:1;transform:none}}
+.pb .x{position:absolute;top:3px;right:5px;border:none;background:transparent;color:var(--muted);font-size:13px;opacity:0;transition:opacity .2s;padding:2px}
+.pb:hover .x{opacity:1}
+.pb .by{display:block;font-size:9.5px;color:var(--muted);font-weight:600;background:none;border:none;padding:0}
+.pb.fixed{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));cursor:default}
+.day-foot{margin-top:auto;padding:9px 14px;border-top:1px solid var(--border);font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.gauge{flex:1;height:5px;border-radius:3px;background:var(--sand2);overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lagoon2),var(--lagoon));width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.day-foot.warn{color:var(--terra)}
+.day-foot.warn .gauge i{background:linear-gradient(90deg,var(--gold),var(--terra))}
+
+/* ══════════════════ MAP ══════════════════ */
+#map{height:520px;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);z-index:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* ══════════════════ INFOS ══════════════════ */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:18px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s}
+.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.info-card h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.info-card .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.info-card .row:last-child{border-bottom:none}
+.info-card .row b{font-weight:700}
+.info-card .row span{color:var(--muted);text-align:right}
+.tag-warn{display:inline-block;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--terra);padding:3px 10px;border-radius:99px;margin-top:8px}
+
+/* ══════════════════ MODALS / SHEET ══════════════════ */
+.overlay{position:fixed;inset:0;background:rgba(10,20,30,.55);backdrop-filter:blur(6px);z-index:1000;display:none;
+  align-items:flex-end;justify-content:center;animation:fadeIn .25s}
+.overlay.on{display:flex}
+@keyframes fadeIn{from{opacity:0}}
+.sheet{background:var(--card);border-radius:24px 24px 0 0;width:100%;max-width:560px;padding:24px 22px 34px;
+  animation:sheetUp .4s cubic-bezier(.2,.8,.2,1);max-height:82vh;overflow-y:auto}
+@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:24px;padding-bottom:26px}}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}}
+.sheet h3{font-size:20px;margin-bottom:4px}
+.sheet .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.who{border:1.5px solid var(--border);background:var(--sand2);border-radius:14px;padding:12px 6px;text-align:center;
+  font-weight:700;font-size:13px;transition:all .2s}
+.who .a{font-size:26px;display:block;margin-bottom:4px;transition:transform .25s}
+.who:hover{border-color:var(--lagoon);transform:translateY(-3px)}
+.who:hover .a{transform:scale(1.2)}
+.dayrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.pick{border:1.5px solid var(--border);background:var(--sand2);border-radius:12px;padding:8px 13px;font-weight:700;font-size:13px;transition:all .18s}
+.pick:hover,.pick.on{border-color:var(--lagoon);background:var(--lagoon);color:#fff}
+.sheet .go{width:100%;border:none;border-radius:14px;background:linear-gradient(135deg,var(--lagoon2),var(--lagoon));color:#fff;
+  font-weight:800;font-size:15px;padding:14px;margin-top:6px;transition:transform .2s,box-shadow .2s}
+.sheet .go:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--lagoon) 45%,transparent)}
+.sheet .go:disabled{opacity:.4;transform:none;box-shadow:none}
+
+/* ══════════════════ CHAT DOCK ══════════════════ */
+.topbar{position:sticky;top:0;z-index:900}
+.nav{position:static}
+.chatdock{background:color-mix(in srgb,var(--sand) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--border)}
+.cd-bar{display:flex;gap:7px;align-items:center;max-width:1080px;margin:0 auto;padding:6px 14px}
+.cd-ico{font-size:15px;position:relative;flex-shrink:0}
+.cd-ico.unread::after{content:"";position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;
+  background:#e11d48;animation:sunPulse 1.6s infinite}
+.cd-bar input{flex:1;min-width:0;border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:99px;
+  padding:6px 14px;font-family:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;height:34px}
+.cd-bar input::placeholder{font-size:13px}
+.cd-bar input:focus{border-color:var(--lagoon);box-shadow:0 0 0 3px color-mix(in srgb,var(--lagoon) 16%,transparent)}
+.cd-bar button{border:none;border-radius:50%;width:32px;height:32px;flex-shrink:0;font-size:13px;
+  background:linear-gradient(135deg,var(--lagoon2),var(--lagoon));color:#fff;transition:transform .2s,box-shadow .2s}
+.cd-bar button:hover{transform:scale(1.12)}
+.cd-bar button:disabled{opacity:.4;transform:none}
+.cd-bar .cd-toggle{background:var(--card);color:var(--muted);border:1.5px solid var(--border);transition:transform .3s}
+.chatdock.open .cd-toggle{transform:rotate(180deg)}
+.cd-panel{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+.chatdock.open .cd-panel{max-height:40vh}
+.cd-note{font-size:11px;color:var(--muted);text-align:center;padding:6px 16px 0;max-width:1080px;margin:0 auto}
+.chat-msgs{overflow-y:auto;max-height:calc(40vh - 30px);padding:10px 16px 14px;display:flex;flex-direction:column;gap:7px;
+  max-width:1080px;margin:0 auto;width:100%}
+.msg{max-width:78%;padding:7px 11px;border-radius:13px;font-size:13px;line-height:1.4;
+  animation:pbIn .3s cubic-bezier(.2,.8,.2,1);white-space:pre-wrap;word-break:break-word}
+.msg .m-who{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--lagoon2),var(--lagoon));color:#fff;border-bottom-right-radius:4px}
+.msg.claude{align-self:flex-start;background:var(--sand2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.pending{opacity:.6;font-style:italic}
+.chat-empty{text-align:center;color:var(--muted);font-size:12.5px;padding:14px}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--sand);
+  padding:11px 20px;border-radius:99px;font-weight:700;font-size:13.5px;z-index:1200;opacity:0;transition:all .4s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ══════════════════ MOBILE ══════════════════ */
+@media(max-width:640px){
+  .nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 10px;gap:4px}
+  .nav::-webkit-scrollbar{display:none}
+  .tab{padding:8px 11px;font-size:13px;flex-shrink:0}
+  .icon-btn{width:34px;height:34px;font-size:14px}
+  .sync-pill{flex-shrink:0}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;top:100px;padding:8px 4px;border-radius:0;
+    margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0}
+  .count .unit{min-width:62px;padding:9px 4px}
+  .count .num{font-size:25px}
+  .hero{padding:52px 16px 130px}
+  .day{min-width:250px;width:250px}
+}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 0 44px}
+footer .serif{font-size:16px;font-weight:700;color:var(--ink)}
+::selection{background:color-mix(in srgb,var(--lagoon) 30%,transparent)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="sun"></div>
+  <div class="boat"><span class="b">⛵</span></div>
+  <div class="pietra" id="pietra" title="Une petite Pietra ?"><span class="b">🍺</span><span class="lbl">Pietra</span></div>
+  <div class="hero-inner">
+    <div class="kicker">🌊 Corse · Cala d'Oro</div>
+    <h1>Solenzara 2026</h1>
+    <div class="dates">17 → 24 octobre · la villa entre Canella &amp; Favone</div>
+    <div class="count" id="count"></div>
+    <div class="crew" id="crew"></div>
+  </div>
+  <div class="waves w3"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="var(--sand)" fill-opacity=".4" d="M0,60 C120,90 240,30 360,55 C480,80 600,20 720,50 C840,80 960,30 1080,55 C1200,80 1320,35 1440,60 L1440,110 L0,110 Z M1440,60 C1560,90 1680,30 1800,55 C1920,80 2040,20 2160,50 C2280,80 2400,30 2520,55 C2640,80 2760,35 2880,60 L2880,110 L1440,110 Z"/></svg></div>
+  <div class="waves w2"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="var(--sand)" fill-opacity=".6" d="M0,70 C180,40 360,95 540,65 C720,35 900,90 1080,65 C1260,40 1380,80 1440,70 L1440,110 L0,110 Z M1440,70 C1620,40 1800,95 1980,65 C2160,35 2340,90 2520,65 C2700,40 2820,80 2880,70 L2880,110 L1440,110 Z"/></svg></div>
+  <div class="waves"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="var(--sand)" d="M0,80 C160,55 320,100 480,78 C640,56 800,100 960,80 C1120,60 1280,95 1440,78 L1440,110 L0,110 Z M1440,78 C1600,55 1760,100 1920,78 C2080,56 2240,100 2400,80 C2560,60 2720,95 2880,78 L2880,110 L1440,110 Z"/></svg></div>
+</header>
+
+<!-- ═══════════ NAV + CHAT DOCK ═══════════ -->
+<div class="topbar">
+<nav class="nav">
+  <button class="tab on" data-page="idees">💡 Idées</button>
+  <button class="tab" data-page="planning">📅 Planning</button>
+  <button class="tab" data-page="carte">🗺️ Carte</button>
+  <button class="tab" data-page="infos">ℹ️ Infos</button>
+  <span class="sync-pill off" id="syncPill">🔌 local</span>
+  <button class="icon-btn" id="themeBtn" title="Thème">🌙</button>
+</nav>
+<div class="chatdock" id="chatDock">
+  <div class="cd-bar">
+    <span class="cd-ico" id="chatIco">💬</span>
+    <input id="chatText" type="text" maxlength="600" placeholder="Une question ? Demande à Claude…" autocomplete="off">
+    <button id="chatSend" title="Envoyer">➤</button>
+    <button class="cd-toggle" id="chatToggle" title="Ouvrir la conversation">▾</button>
+  </div>
+  <div class="cd-panel">
+    <div class="cd-note"><span id="chatMode">✨ Claude passe lire tous les matins ☕ — et peut ajouter ses idées directement dans l'onglet 💡</span></div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+  </div>
+</div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════ PAGE IDÉES ═══════════ -->
+  <section class="page on" id="page-idees">
+    <h2 class="sec-title rv"><span class="bar"></span>Les idées de la semaine</h2>
+    <p class="sec-sub rv">Vote avec ton ❤️ pour ce qui te tente, puis glisse (ou tape) les blocs dans le planning. Tout le monde voit tout.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ═══════════ PAGE PLANNING ═══════════ -->
+  <section class="page" id="page-planning">
+    <h2 class="sec-title rv"><span class="bar"></span>La semaine</h2>
+    <p class="sec-sub rv">Glisse les blocs d'idées dans les cases — ou tape un bloc pour le placer. 🌅 = coucher de soleil, 🚗 = total voiture du jour (aller-retour).</p>
+    <div class="plan-tools">
+      <button class="me-pill" id="mePill">👤 Qui es-tu ?</button>
+      <span style="font-size:12px;color:var(--muted)" id="wxNote"></span>
+    </div>
+    <div class="plan-scroll"><div class="plan-grid" id="planGrid"></div></div>
+  </section>
+
+  <!-- ═══════════ PAGE CARTE ═══════════ -->
+  <section class="page" id="page-carte">
+    <h2 class="sec-title rv"><span class="bar"></span>La carte du coin</h2>
+    <p class="sec-sub rv">🏠 la villa (Cala d'Oro) et toutes les idées autour. Clique un marqueur pour les détails.</p>
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- ═══════════ PAGE INFOS ═══════════ -->
+  <section class="page" id="page-infos">
+    <h2 class="sec-title rv"><span class="bar"></span>Infos pratiques</h2>
+    <div class="info-grid">
+      <div class="info-card rv">
+        <h3>✈️ Vols — Team Paris</h3>
+        <div class="row"><b>Aller · sam 17/10</b><span>ORY 08:25 → BIA 10:00</span></div>
+        <div class="row"><b>Retour · ven 23/10</b><span>BIA 17:50 → ORY 19:35</span></div>
+        <div class="row"><b>Commande</b><span>1141-699-529</span></div>
+        <div class="row"><b>Qui</b><span>Clem, Charles, Capu, Louis</span></div>
+      </div>
+      <div class="info-card rv">
+        <h3>✈️ Vols — Team Bordeaux</h3>
+        <div class="row"><b>Aller · sam 17/10</b><span>Volotea · BOD 14:55 → BIA 16:35</span></div>
+        <div class="row"><b>Retour · sam 24/10</b><span>easyJet · BIA 08:05 → BOD 09:45</span></div>
+        <div class="row"><b>Qui</b><span>Pierre-Louis, Marie, Camille (4 ans), Gus (bébé)</span></div>
+        <span class="tag-warn">Marie DSS : vols à confirmer</span>
+      </div>
+      <div class="info-card rv">
+        <h3>🚗 Voiture</h3>
+        <div class="row"><b>Renault Mégane</b><span>5 sièges · manuelle</span></div>
+        <div class="row"><b>Prise</b><span>Bastia aéroport · sam 17/10 10h</span></div>
+        <div class="row"><b>Retour</b><span>ven 23/10 16h · dans le terminal</span></div>
+        <div class="row"><b>Options</b><span>2 réhausseurs enfant · km illimité</span></div>
+        <div class="row"><b>Total</b><span>278,06 € (annulation gratuite &gt; 48h)</span></div>
+        <span class="tag-warn">⚠️ 10 personnes, 5 places : prévoir une 2ᵉ voiture (PL &amp; Marie repartent le 24)</span>
+      </div>
+      <div class="info-card rv">
+        <h3>🏠 La villa</h3>
+        <div class="row"><b>Lieu-dit</b><span>Gabriello · Cala d'Oro, Sari-Solenzara</span></div>
+        <div class="row"><b>Depuis Bastia</b><span>≈ 1h25 par la T10 (côte est)</span></div>
+        <div class="row"><b>Plage de Canella</b><span>🚶 900 m à pied !</span></div>
+        <div class="row"><b>Plage de Favone</b><span>🚶 1,2 km</span></div>
+        <div class="row"><b>Solenzara village</b><span>🚗 10 min (commerces, port, restos)</span></div>
+      </div>
+      <div class="info-card rv">
+        <h3>🌅 Le soir</h3>
+        <div class="row"><b>Coucher de soleil</b><span>≈ 18h45 → 18h33 sur la semaine</span></div>
+        <div class="row"><b>Météo d'octobre</b><span>≈ 21° la journée · mer à 21°</span></div>
+        <div class="row"><b>Le bon plan</b><span>apéro sur les rochers face à la mer 🍷</span></div>
+      </div>
+      <div class="info-card rv">
+        <h3>🛒 À l'arrivée</h3>
+        <div class="row"><b>Courses</b><span>SPAR / Casino à Solenzara (10 min)</span></div>
+        <div class="row"><b>Pharmacie</b><span>Solenzara village</span></div>
+        <div class="row"><b>Essence</b><span>station à Solenzara, sur la T10</span></div>
+        <div class="row"><b>Octobre</b><span>hors saison : vérifier les horaires, réserver les restos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="serif">A dopu, in Corsica ! 🌊</div>
+    fait avec ❤️ par Claude &amp; Charles · Solenzara 2026
+  </footer>
+</div>
+
+<!-- sheets -->
+<div class="overlay" id="whoOverlay">
+  <div class="sheet">
+    <h3>Qui es-tu ? 👋</h3>
+    <p class="sub">Pour signer tes votes et tes ajouts au planning (une fois pour toutes sur cet appareil).</p>
+    <div class="who-grid" id="whoGrid"></div>
+  </div>
+</div>
+<div class="overlay" id="addOverlay">
+  <div class="sheet">
+    <h3 id="addTitle">Planifier</h3>
+    <p class="sub" id="addSub"></p>
+    <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">Jour</div>
+    <div class="dayrow" id="addDays"></div>
+    <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">Moment</div>
+    <div class="dayrow" id="addSlots"></div>
+    <button class="go" id="addGo" disabled>Ajouter au planning ✨</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ══════════════════ DATA ══════════════════ */
+const SB_URL="https://vhhmageufrcenruywawg.supabase.co";
+const SB_KEY="sb_publishable_NuRpgtxqVQ87R6K8txw57Q_oBUt4qay";
+const VILLA=[41.8125,9.4045];
+const DEPART=new Date("2026-10-17T08:25:00+02:00");
+
+const CREW=[
+ {id:"clem",n:"Clem",a:"🌸"},{id:"charles",n:"Charles",a:"🏓"},{id:"capu",n:"Capu",a:"🦄"},{id:"louis",n:"Louis",a:"⚽"},
+ {id:"mariedss",n:"Marie DSS",a:"🌊"},{id:"pl",n:"Pierre-Louis",a:"🎸"},{id:"marie",n:"Marie",a:"☀️"},
+ {id:"camille",n:"Camille",a:"🦖"},{id:"gus",n:"Gus",a:"🍼"}];
+
+const CATS={
+ plage:{l:"Plages & criques",e:"🏖️",c:"#0891b2"},
+ rando:{l:"Randos & nature",e:"🥾",c:"#4d7c0f"},
+ village:{l:"Villages & culture",e:"🏘️",c:"#c2571b"},
+ restau:{l:"Restaus & apéros",e:"🍽️",c:"#b91c1c"},
+ kids:{l:"Spécial enfants",e:"🎈",c:"#7c3aed"},
+ miam:{l:"Miam local",e:"🧀",c:"#d97706"},
+ villa:{l:"Vie de villa",e:"🏠",c:"#64748b"}};
+
+const BADGES={bebe:"👶 ok bébé",grimpe:"🥾 ça grimpe",pluie:"☔ plan pluie",resa:"📞 réserver",verif:"⚠️ vérifier horaires oct.",pied:"🚶 à pied !"};
+
+/* wx:'sun' = à faire par beau temps · 'rain' = parfait s'il pleut · 'any' */
+const BLOCKS=[
+ // PLAGES
+ {id:"canella",cat:"plage",e:"🏝️",t:"Plage de Canella",d:"LA plage maison : 900 m à pied, sable fin, eau turquoise peu profonde — parfaite pour Gus et Camille.",dur:"½ journée",drive:0,wx:"sun",b:["pied","bebe"],co:[41.8218,9.4030]},
+ {id:"favone",cat:"plage",e:"🏖️",t:"Plage de Favone",d:"Grande baie de sable à 1,2 km, quelques paillotes, idéale baignade + château de sable.",dur:"½ journée",drive:0,wx:"sun",b:["pied","bebe"],co:[41.7936,9.4059]},
+ {id:"scaffa",cat:"plage",e:"🪨",t:"Scaffa Rossa",d:"Criques et rochers rouges juste au sud de Solenzara, eau calme, super snorkeling.",dur:"2-3h",drive:8,wx:"sun",b:["bebe"],co:[41.8409,9.4090]},
+ {id:"fautea",cat:"plage",e:"🗼",t:"Fautea & sa tour génoise",d:"Plage sauvage sous une tour génoise — montée facile à la tour pour le coucher de soleil.",dur:"2-3h",drive:12,wx:"sun",b:["bebe"],co:[41.7367,9.4021]},
+ {id:"pinarello",cat:"plage",e:"⛱️",t:"Pinarello",d:"Baie superbe, tour sur îlot, village de bord de mer avec cafés. Combo plage + goûter.",dur:"½ journée",drive:22,wx:"sun",b:["bebe"],co:[41.6740,9.3771]},
+ {id:"palombaggia",cat:"plage",e:"📮",t:"Palombaggia",d:"La carte postale de la Corse : pins parasols, sable blanc, rochers roses. Ça vaut la route.",dur:"journée",drive:45,wx:"sun",b:["bebe"],co:[41.5566,9.3298]},
+ {id:"santagiulia",cat:"plage",e:"🫧",t:"Santa Giulia",d:"Lagon transparent, on a pied sur 100 m — le paradis des petits.",dur:"journée",drive:50,wx:"sun",b:["bebe"],co:[41.5266,9.2779]},
+ // RANDOS
+ {id:"bavella",cat:"rando",e:"⛰️",t:"Col & aiguilles de Bavella",d:"Le panorama mythique, à 55 min par la D268 (route magnifique). Balades faciles depuis le col, forêt de pins.",dur:"½ journée",drive:55,wx:"sun",b:["bebe"],co:[41.7947,9.2229]},
+ {id:"bombe",cat:"rando",e:"🕳️",t:"Trou de la Bombe",d:"Depuis Bavella : 1h30 aller-retour dans la forêt vers une arche percée dans la falaise. Faisable avec Camille (porte-bébé pour Gus).",dur:"journée",drive:58,wx:"sun",b:["grimpe"],co:[41.7906,9.2432]},
+ {id:"piscines",cat:"rando",e:"💎",t:"Piscines naturelles de la Solenzara",d:"Vasques émeraude le long de la D268 (pont de Calzatoghju). Baignade… tonique en octobre, pique-nique de rêve.",dur:"2-3h",drive:25,wx:"sun",b:["bebe"],co:[41.8412,9.3406]},
+ {id:"cavu",cat:"rando",e:"🏞️",t:"Piscines du Cavu",d:"Rivière à vasques faciles d'accès côté Sainte-Lucie, aménagée, parfaite en famille.",dur:"2-3h",drive:30,wx:"sun",b:["bebe"],co:[41.6768,9.3247]},
+ {id:"purcaraccia",cat:"rando",e:"🌊",t:"Cascade de Purcaraccia",d:"Les toboggans naturels les plus photogéniques de Corse. 45 min de marche raide — pour les grands, un matin en forme.",dur:"½ journée",drive:40,wx:"sun",b:["grimpe","verif"],co:[41.8102,9.2745]},
+ {id:"littoral",cat:"rando",e:"🌿",t:"Sentier côtier de Fautea",d:"Balade douce dans le maquis entre criques et tour génoise. Poussette tout-terrain ok.",dur:"1-2h",drive:12,wx:"sun",b:["bebe"],co:[41.7400,9.4000]},
+ // VILLAGES
+ {id:"pv",cat:"village",e:"🏘️",t:"Porto-Vecchio",d:"Vieille ville perchée, port de plaisance, ruelles et terrasses. Marché le dimanche matin.",dur:"½ journée",drive:35,wx:"any",b:["pluie","bebe"],co:[41.5912,9.2795]},
+ {id:"bonifacio",cat:"village",e:"🏰",t:"Bonifacio",d:"LA grosse excursion : falaises blanches, haute ville, escalier du Roy d'Aragon, promenade en mer vers les grottes.",dur:"journée",drive:70,wx:"sun",b:["resa"],co:[41.3871,9.1595]},
+ {id:"sartene",cat:"village",e:"🪦",t:"Sartène",d:"« La plus corse des villes corses » — granit, placettes, charcuteries. Combo possible avec Bonifacio.",dur:"½ journée",drive:80,wx:"any",b:["pluie"],co:[41.6218,8.9767]},
+ {id:"zonza",cat:"village",e:"🏔️",t:"Zonza & Quenza",d:"Villages de montagne au pied de Bavella. Combo parfait au retour du col : goûter + point de vue.",dur:"2h",drive:48,wx:"any",b:[],co:[41.7486,9.1706]},
+ {id:"bastia",cat:"village",e:"⚓",t:"Bastia — jour du retour",d:"Vieux port, place Saint-Nicolas, citadelle Terra Nova. Déjeuner sur le port avant le vol de 17h50 : timing parfait.",dur:"3h",drive:85,wx:"any",b:["pluie","bebe"],co:[42.7028,9.4503]},
+ {id:"aleria",cat:"village",e:"🏛️",t:"Site antique d'Aléria",d:"Fort génois, musée et fouilles romaines à 40 min. Le plan pluie culturel du séjour.",dur:"2-3h",drive:40,wx:"rain",b:["pluie"],co:[42.1030,9.5124]},
+ // RESTAUS
+ {id:"mandria",cat:"restau",e:"🥩",t:"A Mandria di Sébastien",d:"Bergerie corse à l'entrée de Solenzara : grillades au feu de bois, charcuterie maison, 4,3/5. La valeur sûre.",dur:"soirée",drive:10,wx:"any",b:["resa"],co:[41.8570,9.3950]},
+ {id:"port",cat:"restau",e:"🦞",t:"Déjeuner sur le port de Solenzara",d:"Poissons et terrasses les pieds dans l'eau au port de plaisance.",dur:"midi",drive:10,wx:"any",b:["bebe","verif"],co:[41.8590,9.4010]},
+ {id:"aubergebavella",cat:"restau",e:"🫕",t:"Auberge du Col de Bavella",d:"Après la balade : charcuterie, cannelloni au brocciu et fromage corse face aux aiguilles.",dur:"midi",drive:55,wx:"any",b:["verif"],co:[41.7950,9.2235]},
+ {id:"pierrot",cat:"restau",e:"🐗",t:"Chez Pierrot (Quenza)",d:"Auberge mythique du plateau : menu unique, généreux, ambiance table d'hôtes montagnarde.",dur:"midi",drive:60,wx:"any",b:["resa","verif"],co:[41.7550,9.1310]},
+ {id:"pvdiner",cat:"restau",e:"🍷",t:"Dîner à Porto-Vecchio",d:"Une soirée en amoureux ou tous ensemble dans la vieille ville.",dur:"soirée",drive:35,wx:"any",b:["resa"],co:[41.5910,9.2790]},
+ {id:"apero",cat:"restau",e:"🍹",t:"Apéro sunset sur les rochers",d:"Myrte, pietra & canistrelli sur les rochers de Cala d'Oro au coucher du soleil. Gratuit, inoubliable.",dur:"18h30",drive:0,wx:"sun",b:["pied","bebe"],co:null},
+ // KIDS
+ {id:"kayak",cat:"kids",e:"🛶",t:"Kayak / paddle dans les criques",d:"La côte entre Canella et Favone est parfaite pour ça. Location à Solenzara ou Favone.",dur:"2h",drive:5,wx:"sun",b:["verif"],co:[41.8000,9.4060]},
+ {id:"bateau",cat:"kids",e:"🚤",t:"Balade en mer",d:"Sortie bateau le long de la côte des Nacres — criques inaccessibles et tours génoises.",dur:"½ journée",drive:10,wx:"sun",b:["resa","verif"],co:[41.8590,9.4020]},
+ {id:"tresor",cat:"kids",e:"🗺️",t:"Chasse au trésor à Cala d'Oro",d:"Parcours d'énigmes dans les rochers devant la villa — les grands cachent, Camille & Louis cherchent.",dur:"1h",drive:0,wx:"any",b:["pied","bebe"],co:null},
+ {id:"marche",cat:"kids",e:"🧺",t:"Marché & glace à Solenzara",d:"Petit tour du village, marché s'il y en a, glace au port. Mission des enfants : choisir le fromage.",dur:"2h",drive:10,wx:"any",b:["bebe","pluie"],co:[41.8563,9.3986]},
+ // MIAM
+ {id:"charcut",cat:"miam",e:"🥓",t:"Razzia charcuterie & fromage",d:"Coppa, lonzu, saucisson, brocciu (de retour en octobre !), canistrelli — chez le producteur ou à Solenzara.",dur:"1h",drive:10,wx:"any",b:["pluie"],co:null},
+ {id:"torraccia",cat:"miam",e:"🍇",t:"Domaine de Torraccia (Lecci)",d:"Dégustation dans un domaine bio réputé, sur la route de Porto-Vecchio. Le rouge de la semaine.",dur:"1h30",drive:30,wx:"any",b:["verif"],co:[41.6706,9.3410]},
+ {id:"courses",cat:"miam",e:"🛒",t:"Grosses courses d'arrivée",d:"SPAR/Casino de Solenzara en descendant de Bastia samedi — avant que tout le monde arrive.",dur:"1h",drive:10,wx:"any",b:[],co:null},
+ // VILLA
+ {id:"piscine",cat:"villa",e:"🏊",t:"Piscine & farniente",d:"Journée off à la villa : piscine, transats, sieste des petits, tournoi de plongeons.",dur:"journée",drive:0,wx:"sun",b:["pied","bebe"],co:null},
+ {id:"grassemat",cat:"villa",e:"😴",t:"Grasse mat & pancakes",d:"Un matin sans réveil ni programme. Les vacances ont aussi besoin de vide.",dur:"matin",drive:0,wx:"any",b:["pluie","bebe"],co:null},
+ {id:"jeux",cat:"villa",e:"🎲",t:"Soirée jeux de société",d:"La soirée classique : jeux, cartes, et mauvaise foi générale.",dur:"soirée",drive:0,wx:"rain",b:["pluie","bebe"],co:null},
+];
+
+const DAYS=[
+ {id:"sam17",n:"Samedi",d:"17 oct",sun:"18:44"},
+ {id:"dim18",n:"Dimanche",d:"18 oct",sun:"18:42"},
+ {id:"lun19",n:"Lundi",d:"19 oct",sun:"18:41"},
+ {id:"mar20",n:"Mardi",d:"20 oct",sun:"18:39"},
+ {id:"mer21",n:"Mercredi",d:"21 oct",sun:"18:38"},
+ {id:"jeu22",n:"Jeudi",d:"22 oct",sun:"18:36"},
+ {id:"ven23",n:"Vendredi",d:"23 oct",sun:"18:35"},
+ {id:"sam24",n:"Samedi",d:"24 oct",sun:"18:33"}];
+const SLOTS=[{id:"matin",l:"Matin"},{id:"aprem",l:"Après-midi"},{id:"soir",l:"Soir"}];
+const FIXED=[
+ {day:"sam17",slot:"matin",t:"✈️ Team Paris atterrit à Bastia 10:00 · 🚗 Mégane + courses"},
+ {day:"sam17",slot:"aprem",t:"✈️ Team Bordeaux atterrit 16:35 · installation villa 🔑"},
+ {day:"ven23",slot:"aprem",t:"✈️ Team Paris : voiture 16h → vol 17:50"},
+ {day:"sam24",slot:"matin",t:"✈️ Team Bordeaux : vol 08:05 → BOD"}];
+
+/* ══════════════════ STATE ══════════════════ */
+let me=localStorage.getItem("sol26_me")||null;
+let votes={};   // block_id -> Set(voter)
+let plan=[];    // {id, block_id, day, slot, added_by}
+let chat=[];    // {id, author, role, text, created_at}
+let sbOK=false;
+let filterCat=null, filterWx=null;
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const crewName=id=>(CREW.find(c=>c.id===id)||{n:id}).n;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
+
+/* ══════════════════ SUPABASE ══════════════════ */
+const sbHead={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"};
+async function sb(path,opt={}){
+  const r=await fetch(SB_URL+"/rest/v1/"+path,{...opt,headers:{...sbHead,...(opt.headers||{})}});
+  if(!r.ok) throw new Error(r.status);
+  return r.status===204?null:r.json();
+}
+async function syncPull(){
+  try{
+    const [v,p,x,c]=await Promise.all([
+      sb("corse_votes?select=block_id,voter"),
+      sb("corse_planning?select=id,block_id,day,slot,added_by"),
+      sb("corse_blocks_extra?select=id,data"),
+      sb("corse_chat?select=id,author,role,text,created_at&order=created_at.asc&limit=200")]);
+    votes={};v.forEach(r=>{(votes[r.block_id]??=new Set()).add(r.voter)});
+    plan=p; chat=c; sbOK=true;
+    // blocs ajoutés à distance par Claude → fusion dans les idées
+    x.forEach(r=>{if(!BLOCKS.some(b=>b.id===r.id))BLOCKS.push({...r.data,id:r.id})});
+  }catch(e){
+    sbOK=false;
+    votes=JSON.parse(localStorage.getItem("sol26_votes")||"{}");
+    Object.keys(votes).forEach(k=>votes[k]=new Set(votes[k]));
+    plan=JSON.parse(localStorage.getItem("sol26_plan")||"[]");
+  }
+  const pill=$("#syncPill");
+  pill.className="sync-pill "+(sbOK?"ok":"off");
+  pill.textContent=sbOK?"☁️ synchro":"🔌 local";
+  pill.title=sbOK?"Planning partagé entre tous":"Supabase pas encore branché : données locales à cet appareil";
+}
+function saveLocal(){
+  const v={};Object.entries(votes).forEach(([k,s])=>v[k]=[...s]);
+  localStorage.setItem("sol26_votes",JSON.stringify(v));
+  localStorage.setItem("sol26_plan",JSON.stringify(plan));
+}
+async function voteToggle(bid){
+  if(!me){askWho();return}
+  const s=(votes[bid]??=new Set());
+  const had=s.has(me);
+  had?s.delete(me):s.add(me);
+  saveLocal();renderCards();
+  if(sbOK){try{
+    if(had) await sb(`corse_votes?block_id=eq.${bid}&voter=eq.${me}`,{method:"DELETE"});
+    else await sb("corse_votes",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates"},body:JSON.stringify({block_id:bid,voter:me})});
+  }catch(e){}}
+}
+async function planAdd(bid,day,slot){
+  if(!me){askWho();return}
+  const row={id:uid(),block_id:bid,day,slot,added_by:me};
+  plan.push(row);saveLocal();renderPlan();
+  const b=BLOCKS.find(x=>x.id===bid);
+  toast(`${b.e} ${b.t} → ${DAYS.find(d=>d.id===day).n} ${slot==="aprem"?"aprèm":slot}`);
+  if(sbOK){try{await sb("corse_planning",{method:"POST",body:JSON.stringify(row)})}catch(e){}}
+}
+async function planMove(id,day,slot){
+  const r=plan.find(p=>p.id===id);if(!r)return;
+  r.day=day;r.slot=slot;saveLocal();renderPlan();
+  if(sbOK){try{await sb(`corse_planning?id=eq.${id}`,{method:"PATCH",body:JSON.stringify({day,slot})})}catch(e){}}
+}
+async function planDel(id){
+  plan=plan.filter(p=>p.id!==id);saveLocal();renderPlan();
+  if(sbOK){try{await sb(`corse_planning?id=eq.${id}`,{method:"DELETE"})}catch(e){}}
+}
+
+/* ══════════════════ HERO ══════════════════ */
+(function(){
+  const img=new Image();img.src="images/crique.jpg";
+  img.onload=()=>$("#heroPhoto").classList.add("loaded");
+  $("#crew").innerHTML=CREW.map(c=>`<span class="p"><span class="a">${c.a}</span>${c.n}</span>`).join("");
+  const units=[["j","jours"],["h","heures"],["m","min"],["s","sec"]];
+  $("#count").innerHTML=units.map(u=>`<div class="unit"><div class="num" id="cd-${u[0]}">–</div><div class="lbl">${u[1]}</div></div>`).join("");
+  function tick(){
+    let ms=DEPART-Date.now();
+    if(ms<0){$("#count").innerHTML=`<div class="unit" style="min-width:auto;padding:10px 22px"><div class="num">🏝️ On y est !</div></div>`;return}
+    const j=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    [["j",j],["h",h],["m",m],["s",s]].forEach(([k,v])=>{
+      const el=$("#cd-"+k);if(!el)return;const nv=String(v).padStart(2,"0");
+      if(el.textContent!==nv){el.textContent=nv;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}});
+    setTimeout(tick,1000);
+  }
+  tick();
+  $("#pietra").onclick=()=>toast("🍻 Santé ! Rendez-vous le 17 octobre");
+})();
+
+/* ══════════════════ FILTERS + CARDS ══════════════════ */
+function renderFilters(){
+  const f=$("#filters");
+  f.innerHTML=`<button class="chip ${!filterCat?"on":""}" data-cat="">✨ Tout</button>`+
+    Object.entries(CATS).map(([k,c])=>`<button class="chip ${filterCat===k?"on":""}" data-cat="${k}" style="--chipc:${c.c}">${c.e} ${c.l}</button>`).join("")+
+    `<button class="chip wx ${filterWx==="sun"?"on":""}" data-wx="sun">☀️ Beau temps</button>
+     <button class="chip wx ${filterWx==="rain"?"on":""}" data-wx="rain">☔ Plan pluie</button>`;
+  $$("#filters .chip").forEach(ch=>ch.onclick=()=>{
+    if(ch.dataset.wx!==undefined&&ch.dataset.wx!==""){filterWx=filterWx===ch.dataset.wx?null:ch.dataset.wx}
+    else {filterCat=ch.dataset.cat||null}
+    renderFilters();renderCards();
+  });
+}
+function blockMatch(b){
+  if(filterCat&&b.cat!==filterCat)return false;
+  if(filterWx==="sun"&&b.wx==="rain")return false;
+  if(filterWx==="rain"&&!(b.wx==="rain"||b.wx==="any"||(b.b||[]).includes("pluie")))return false;
+  return true;
+}
+function renderCards(){
+  const g=$("#grid");
+  const sorted=[...BLOCKS].sort((a,b)=>((votes[b.id]?.size||0)-(votes[a.id]?.size||0)));
+  g.innerHTML=sorted.map(b=>{
+    const c=CATS[b.cat],n=votes[b.id]?.size||0,mine=me&&votes[b.id]?.has(me);
+    const who=n?[...votes[b.id]].map(v=>(CREW.find(x=>x.id===v)||{a:"❤️"}).a).join(" "):"";
+    return `<div class="card ${blockMatch(b)?"":"dim"}" draggable="true" data-bid="${b.id}" style="--cc:${c.c}">
+      <span class="emo">${b.e}</span>
+      <div class="cat-tag">${c.e} ${c.l}</div>
+      <h3>${b.t}</h3>
+      <p>${b.d}</p>
+      <div class="meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min"}</span><span>⏱ ${b.dur}</span></div>
+      <div class="badges">${(b.b||[]).map(x=>`<span class="badge">${BADGES[x]}</span>`).join("")}</div>
+      <div class="card-foot">
+        <button class="heart ${mine?"mine":""}" data-vote="${b.id}"><span class="h-ico">${mine?"❤️":"🤍"}</span>${n||""}</button>
+        <button class="addbtn" data-add="${b.id}">+ Planifier</button>
+      </div>
+      <div class="voters">${who}</div>
+    </div>`}).join("");
+  $$("#grid .heart").forEach(h=>h.onclick=e=>{e.stopPropagation();h.classList.add("burst");voteToggle(h.dataset.vote)});
+  $$("#grid .addbtn").forEach(a=>a.onclick=e=>{e.stopPropagation();openAdd(a.dataset.add)});
+  $$("#grid .card").forEach(c=>{
+    c.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain","new:"+c.dataset.bid);c.classList.add("dragging")});
+    c.addEventListener("dragend",()=>c.classList.remove("dragging"));
+  });
+}
+
+/* ══════════════════ PLANNING ══════════════════ */
+let wxData=null;
+function renderPlan(){
+  const g=$("#planGrid");
+  g.innerHTML=DAYS.map((day,i)=>{
+    const slots=SLOTS.map(sl=>{
+      const fixed=FIXED.filter(f=>f.day===day.id&&f.slot===sl.id).map(f=>`<div class="pb fixed">${f.t}</div>`).join("");
+      const items=plan.filter(p=>p.day===day.id&&p.slot===sl.id).map(p=>{
+        const b=BLOCKS.find(x=>x.id===p.block_id);if(!b)return"";
+        return `<div class="pb" style="--cc:${CATS[b.cat].c}" draggable="true" data-pid="${p.id}">
+          ${b.e} ${b.t}<span class="by">par ${crewName(p.added_by)}${b.drive?` · 🚗 ${b.drive} min`:""}</span>
+          <button class="x" data-del="${p.id}">✕</button></div>`}).join("");
+      return `<div class="slot" data-day="${day.id}" data-slot="${sl.id}"><div class="sl">${sl.l}</div>${fixed}${items}</div>`;
+    }).join("");
+    const mins=plan.filter(p=>p.day===day.id).reduce((s,p)=>s+((BLOCKS.find(x=>x.id===p.block_id)||{}).drive||0)*2,0);
+    const warn=mins>120;
+    const wx=wxData&&wxData[i]?`${wxData[i].e} ${wxData[i].max}°`:`≈ 21°`;
+    return `<div class="day today-ish">
+      <div class="day-head"><div class="dn">${day.n}</div><div class="dd">${day.d}</div>
+        <div class="day-wx"><span>${wx}</span><span>🌅 ${day.sun}</span></div></div>
+      ${slots}
+      <div class="day-foot ${warn?"warn":""}">🚗<div class="gauge"><i style="width:0" data-w="${Math.min(100,mins/240*100)}"></i></div>${mins?Math.floor(mins/60)+"h"+String(mins%60).padStart(2,"0"):"—"}${warn?" ⚠️":""}</div>
+    </div>`}).join("");
+  requestAnimationFrame(()=>$$(".gauge i").forEach(el=>el.style.width=el.dataset.w+"%"));
+  // dnd targets
+  $$(".slot").forEach(s=>{
+    s.addEventListener("dragover",e=>{e.preventDefault();s.classList.add("over")});
+    s.addEventListener("dragleave",()=>s.classList.remove("over"));
+    s.addEventListener("drop",e=>{
+      e.preventDefault();s.classList.remove("over");
+      const d=e.dataTransfer.getData("text/plain");
+      if(d.startsWith("new:"))planAdd(d.slice(4),s.dataset.day,s.dataset.slot);
+      else if(d.startsWith("mv:"))planMove(d.slice(3),s.dataset.day,s.dataset.slot);
+    });
+  });
+  $$(".pb[data-pid]").forEach(p=>{
+    p.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain","mv:"+p.dataset.pid)});
+    p.addEventListener("click",e=>{if(e.target.dataset.del)return;openAdd(null,p.dataset.pid)});
+  });
+  $$(".pb .x").forEach(x=>x.onclick=e=>{e.stopPropagation();planDel(x.dataset.del)});
+}
+
+/* add sheet (tap flow, mobile-friendly) */
+let addCtx={bid:null,pid:null,day:null,slot:null};
+function openAdd(bid,pid){
+  addCtx={bid,pid,day:null,slot:null};
+  const b=BLOCKS.find(x=>x.id===(bid||plan.find(p=>p.id===pid)?.block_id));
+  $("#addTitle").textContent=(pid?"Déplacer · ":"Planifier · ")+b.e+" "+b.t;
+  $("#addSub").textContent=b.drive?`🚗 ${b.drive} min depuis la villa · ${b.dur}`:`🚶 sur place · ${b.dur}`;
+  $("#addDays").innerHTML=DAYS.map(d=>`<button class="pick" data-d="${d.id}">${d.n.slice(0,3)} ${d.d.split(" ")[0]}</button>`).join("");
+  $("#addSlots").innerHTML=SLOTS.map(s=>`<button class="pick" data-s="${s.id}">${s.l}</button>`).join("");
+  $("#addGo").disabled=true;
+  $("#addGo").textContent=pid?"Déplacer ↔":"Ajouter au planning ✨";
+  $$("#addDays .pick").forEach(p=>p.onclick=()=>{addCtx.day=p.dataset.d;$$("#addDays .pick").forEach(x=>x.classList.toggle("on",x===p));check()});
+  $$("#addSlots .pick").forEach(p=>p.onclick=()=>{addCtx.slot=p.dataset.s;$$("#addSlots .pick").forEach(x=>x.classList.toggle("on",x===p));check()});
+  function check(){$("#addGo").disabled=!(addCtx.day&&addCtx.slot)}
+  $("#addOverlay").classList.add("on");
+}
+$("#addGo").onclick=()=>{
+  $("#addOverlay").classList.remove("on");
+  if(addCtx.pid)planMove(addCtx.pid,addCtx.day,addCtx.slot);
+  else planAdd(addCtx.bid,addCtx.day,addCtx.slot);
+  showPage("planning");
+};
+
+/* who */
+function askWho(){
+  $("#whoGrid").innerHTML=CREW.map(c=>`<button class="who" data-w="${c.id}"><span class="a">${c.a}</span>${c.n}</button>`).join("");
+  $$("#whoGrid .who").forEach(w=>w.onclick=()=>{
+    me=w.dataset.w;localStorage.setItem("sol26_me",me);
+    $("#whoOverlay").classList.remove("on");updateMe();renderCards();
+    toast(`Salut ${crewName(me)} ! 👋`);
+  });
+  $("#whoOverlay").classList.add("on");
+}
+function updateMe(){
+  const c=CREW.find(x=>x.id===me);
+  $("#mePill").innerHTML=c?`<span style="font-size:17px">${c.a}</span> ${c.n} <span style="color:var(--muted);font-weight:500">· changer</span>`:"👤 Qui es-tu ?";
+}
+$("#mePill").onclick=askWho;
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("on")}));
+
+/* ══════════════════ CHAT DOCK ══════════════════ */
+let chatSeen=parseInt(localStorage.getItem("sol26_chatseen")||"0");
+function dockOpen(o){
+  $("#chatDock").classList.toggle("open",o);
+  if(o){$("#chatIco").classList.remove("unread");chatSeen=chat.length;localStorage.setItem("sol26_chatseen",chatSeen);
+    setTimeout(()=>{const b=$("#chatMsgs");b.scrollTop=b.scrollHeight},480)}
+}
+function renderChat(){
+  const box=$("#chatMsgs");if(!box)return;
+  if(!sbOK){box.innerHTML=`<div class="chat-empty">🔌 Le chat s'activera dès que Supabase sera branché.</div>`;$("#chatSend").disabled=true;return}
+  $("#chatSend").disabled=false;
+  if(!chat.length){box.innerHTML=`<div class="chat-empty">🤿 Personne n'a encore rien demandé — restos, plages abritées, plan pluie, idées enfants… c'est fait pour ça !</div>`;return}
+  box.innerHTML=chat.map(m=>{
+    const cl=m.role==="claude"?"claude":"user";
+    const who=m.role==="claude"?"✨ Claude":(CREW.find(c=>c.id===m.author)||{a:"👤",n:m.author}).a+" "+crewName(m.author);
+    return `<div class="msg ${cl}"><span class="m-who">${who}</span>${m.text.replace(/</g,"&lt;")}</div>`}).join("")
+    +(chat[chat.length-1].role==="user"?`<div class="msg claude pending"><span class="m-who">✨ Claude</span>vu ! je réponds au prochain passage ☕</div>`:"");
+  box.scrollTop=box.scrollHeight;
+  if(chat.length>chatSeen&&!$("#chatDock").classList.contains("open"))$("#chatIco").classList.add("unread");
+}
+let lastSend=0;
+async function chatSend(){
+  if(!me){askWho();return}
+  const inp=$("#chatText"),txt=inp.value.trim();
+  if(!txt)return;
+  if(Date.now()-lastSend<8000){toast("Doucement matelot ⛵ (8 s entre deux messages)");return}
+  lastSend=Date.now();
+  inp.value="";
+  const row={id:uid(),author:me,role:"user",text:txt.slice(0,280),created_at:new Date().toISOString()};
+  chat.push(row);dockOpen(true);renderChat();
+  try{
+    await sb("corse_chat",{method:"POST",body:JSON.stringify({id:row.id,author:row.author,role:"user",text:row.text})});
+    // mode temps réel si l'Edge Function existe un jour (sinon Claude lit le matin)
+    try{
+      const r=await fetch(SB_URL+"/functions/v1/corse-claude",{method:"POST",headers:sbHead,body:JSON.stringify({question:row.text,author:me})});
+      if(r.ok){const j=await r.json();if(j.answer){chat.push({id:uid(),author:"claude",role:"claude",text:j.answer});renderChat()}
+        $("#chatMode").textContent="⚡ Claude répond en direct";}
+    }catch(e){}
+  }catch(e){toast("Message non envoyé (limite atteinte ?) — réessaie plus tard");chat=chat.filter(m=>m.id!==row.id);renderChat();}
+}
+
+/* ══════════════════ WEATHER ══════════════════ */
+(async function(){
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${VILLA[0]}&longitude=${VILLA[1]}&daily=weather_code,temperature_2m_max&timezone=Europe%2FParis&start_date=2026-10-17&end_date=2026-10-24`);
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    const ico=c=>c<=1?"☀️":c<=3?"⛅":c<=48?"🌫️":c<=67?"🌧️":c<=77?"❄️":c<=82?"🌦️":"⛈️";
+    wxData=j.daily.time.map((t,i)=>({e:ico(j.daily.weather_code[i]),max:Math.round(j.daily.temperature_2m_max[i])}));
+    $("#wxNote").textContent="🛰️ météo live Open-Meteo";
+    renderPlan();
+  }catch(e){
+    $("#wxNote").textContent="🌡️ moyennes de saison (la vraie météo s'affichera ~2 semaines avant le départ)";
+  }
+})();
+
+/* ══════════════════ NAV / PAGES / THEME ══════════════════ */
+function showPage(id){
+  $$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.page===id));
+  $$(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
+  if(id==="carte")initMap();
+  revealInit();
+  window.scrollTo({top:$(".topbar").offsetTop,behavior:"smooth"});
+}
+$$(".tab").forEach(t=>t.onclick=()=>showPage(t.dataset.page));
+const themeBtn=$("#themeBtn");
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("sol26_theme",t);themeBtn.textContent=t==="dark"?"☀️":"🌙"}
+setTheme(localStorage.getItem("sol26_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+function revealInit(){$$(".rv:not(.in)").forEach(el=>io.observe(el))}
+
+/* ══════════════════ MAP ══════════════════ */
+let map=null;
+function initMap(){
+  if(map){setTimeout(()=>map.invalidateSize(),150);return}
+  map=L.map("map",{scrollWheelZoom:false}).setView([41.72,9.32],10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+  const villaIco=L.divIcon({html:`<div style="font-size:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))">🏠</div>`,className:"",iconSize:[30,30],iconAnchor:[15,28]});
+  L.marker(VILLA,{icon:villaIco}).addTo(map).bindPopup("<b>La villa</b><br>Cala d'Oro · lieu-dit Gabriello<br><i>(position approximative)</i>");
+  BLOCKS.filter(b=>b.co).forEach(b=>{
+    const c=CATS[b.cat];
+    L.circleMarker(b.co,{radius:9,color:"#fff",weight:2,fillColor:c.c,fillOpacity:.95})
+      .addTo(map).bindPopup(`<b>${b.e} ${b.t}</b><br>${b.drive?`🚗 ${b.drive} min de la villa`:"🚶 à pied"}<br>${b.d}`);
+  });
+  $("#legend").innerHTML=Object.values(CATS).filter(c=>c.l!=="Vie de villa").map(c=>`<span><span class="dot" style="background:${c.c}"></span>${c.e} ${c.l}</span>`).join("")+`<span>🏠 la villa</span>`;
+}
+
+/* ══════════════════ BOOT ══════════════════ */
+(async function(){
+  renderFilters();
+  await syncPull();
+  renderCards();renderPlan();renderChat();updateMe();revealInit();
+  $("#chatSend").onclick=chatSend;
+  $("#chatText").addEventListener("keydown",e=>{if(e.key==="Enter")chatSend()});
+  $("#chatText").addEventListener("focus",()=>dockOpen(true));
+  $("#chatToggle").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
+  $("#chatIco").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
+  if(!me)setTimeout(askWho,1600);
+  let tickN=0;
+  setInterval(async()=>{
+    if(document.hidden)return;
+    tickN++;
+    if(!sbOK&&tickN%15!==0)return; // tables pas encore créées : on réessaie ~toutes les 3 min
+    const snap=()=>JSON.stringify([Object.keys(votes).map(k=>[k,[...votes[k]].sort()]),plan]);
+    const was=snap();const nChat=chat.length;await syncPull();
+    if(snap()!==was){renderCards();renderPlan()}
+    if(chat.length!==nChat)renderChat()},12000);
+})();
+</script>
+</body>
+</html>
