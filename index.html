@@ -553,12 +553,12 @@ const BLOCKS=[
  {id:"sartene",cat:"village",e:"🪦",t:"Sartène",d:"« La plus corse des villes corses » — granit, placettes, charcuteries. Combo possible avec Bonifacio.",dur:"½ journée",drive:80,wx:"any",b:["pluie"],co:[41.6218,8.9767]},
  {id:"zonza",cat:"village",e:"🏔️",t:"Zonza & Quenza",d:"Villages de montagne au pied de Bavella. Combo parfait au retour du col : goûter + point de vue.",dur:"2h",drive:48,wx:"any",b:[],co:[41.7486,9.1706]},
  {id:"bastia",cat:"village",e:"⚓",t:"Bastia — jour du retour",d:"Vieux port, place Saint-Nicolas, citadelle Terra Nova. Déjeuner sur le port avant le vol de 17h50 : timing parfait.",dur:"3h",drive:85,wx:"any",b:["pluie","bebe"],co:[42.7028,9.4503]},
- {id:"aleria",cat:"village",e:"🏛️",t:"Site antique d'Aléria",d:"Fort génois, musée et fouilles romaines à 40 min. Le plan pluie culturel du séjour.",dur:"2-3h",drive:40,wx:"rain",b:["pluie"],co:[42.1030,9.5124]},
+ {id:"aleria",cat:"village",e:"🏛️",t:"Site antique d'Aléria",d:"Fort génois, musée et fouilles romaines à 40 min. Le plan pluie culturel du séjour.",dur:"2-3h",drive:40,wx:"rain",b:["pluie"],co:[42.1030,9.5124],price:"4 € · -10 ans gratuit"},
  // RESTAUS
- {id:"mandria",cat:"restau",e:"🥩",t:"A Mandria di Sébastien",d:"Bergerie corse à l'entrée de Solenzara : grillades au feu de bois, charcuterie maison, 4,3/5. La valeur sûre.",dur:"soirée",drive:10,wx:"any",b:["resa"],co:[41.8570,9.3950]},
+ {id:"mandria",cat:"restau",e:"🥩",t:"A Mandria di Sébastien",d:"Bergerie corse à l'entrée de Solenzara : grillades au feu de bois, charcuterie maison. La valeur sûre.",dur:"soirée",drive:10,wx:"any",b:["resa"],co:[41.8570,9.3950],note:4.5,price:"€€",tel:"04 95 57 41 95"},
  {id:"port",cat:"restau",e:"🦞",t:"Déjeuner sur le port de Solenzara",d:"Poissons et terrasses les pieds dans l'eau au port de plaisance.",dur:"midi",drive:10,wx:"any",b:["bebe","verif"],co:[41.8590,9.4010]},
- {id:"aubergebavella",cat:"restau",e:"🫕",t:"Auberge du Col de Bavella",d:"Après la balade : charcuterie, cannelloni au brocciu et fromage corse face aux aiguilles.",dur:"midi",drive:55,wx:"any",b:["verif"],co:[41.7950,9.2235]},
- {id:"pierrot",cat:"restau",e:"🐗",t:"Chez Pierrot (Quenza)",d:"Auberge mythique du plateau : menu unique, généreux, ambiance table d'hôtes montagnarde.",dur:"midi",drive:60,wx:"any",b:["resa","verif"],co:[41.7550,9.1310]},
+ {id:"aubergebavella",cat:"restau",e:"🫕",t:"Auberge du Col de Bavella",d:"Après la balade : charcuterie, cannelloni au brocciu et fromage corse face aux aiguilles.",dur:"midi",drive:55,wx:"any",b:["verif"],co:[41.7950,9.2235],note:4.4,price:"€€ · menu ~20 €",tel:"04 95 72 09 87"},
+ {id:"pierrot",cat:"restau",e:"🐗",t:"Chez Pierrot (Quenza)",d:"Auberge mythique du plateau : menu unique, généreux, ambiance table d'hôtes montagnarde.",dur:"midi",drive:60,wx:"any",b:["resa","verif"],co:[41.7550,9.1310],note:4.7,price:"€€ · menu unique",tel:"04 95 78 63 21"},
  {id:"pvdiner",cat:"restau",e:"🍷",t:"Dîner à Porto-Vecchio",d:"Une soirée en amoureux ou tous ensemble dans la vieille ville.",dur:"soirée",drive:35,wx:"any",b:["resa"],co:[41.5910,9.2790]},
  {id:"apero",cat:"restau",e:"🍹",t:"Apéro sunset sur les rochers",d:"Myrte, pietra & canistrelli sur les rochers de Cala d'Oro au coucher du soleil. Gratuit, inoubliable.",dur:"18h30",drive:0,wx:"sun",b:["pied","bebe"],co:null},
  // KIDS
@@ -568,7 +568,7 @@ const BLOCKS=[
  {id:"marche",cat:"kids",e:"🧺",t:"Marché & glace à Solenzara",d:"Petit tour du village, marché s'il y en a, glace au port. Mission des enfants : choisir le fromage.",dur:"2h",drive:10,wx:"any",b:["bebe","pluie"],co:[41.8563,9.3986]},
  // MIAM
  {id:"charcut",cat:"miam",e:"🥓",t:"Razzia charcuterie & fromage",d:"Coppa, lonzu, saucisson, brocciu (de retour en octobre !), canistrelli — chez le producteur ou à Solenzara.",dur:"1h",drive:10,wx:"any",b:["pluie"],co:null},
- {id:"torraccia",cat:"miam",e:"🍇",t:"Domaine de Torraccia (Lecci)",d:"Dégustation dans un domaine bio réputé, sur la route de Porto-Vecchio. Le rouge de la semaine.",dur:"1h30",drive:30,wx:"any",b:["verif"],co:[41.6706,9.3410]},
+ {id:"torraccia",cat:"miam",e:"🍇",t:"Domaine de Torraccia (Lecci)",d:"Dégustation dans un domaine bio réputé, sur la route de Porto-Vecchio. Le rouge de la semaine.",dur:"1h30",drive:30,wx:"any",b:["verif"],co:[41.6706,9.3410],tel:"04 95 71 43 50"},
  {id:"courses",cat:"miam",e:"🛒",t:"Grosses courses d'arrivée",d:"SPAR/Casino de Solenzara en descendant de Bastia samedi — avant que tout le monde arrive.",dur:"1h",drive:10,wx:"any",b:[],co:null},
  // VILLA
  {id:"piscine",cat:"villa",e:"🏊",t:"Piscine & farniente",d:"Journée off à la villa : piscine, transats, sieste des petits, tournoi de plongeons.",dur:"journée",drive:0,wx:"sun",b:["pied","bebe"],co:null},
@@ -614,11 +614,11 @@ const MORE={
  purcaraccia:"Le canyon le plus photogénique de Corse : toboggans naturels et cascades dans un granit doré. 45 min de montée raide depuis le virage de la D268, chaussures fermées. Pour les sportifs du groupe — pas pour les petits. Ça glisse par temps humide.",
  littoral:"Sentier du littoral autour de Fautea : maquis, criques désertes, tour génoise. Plat et bien tracé — faisable en poussette tout-terrain. Compter 1h à 1h30 selon l'humeur et les pauses cailloux.",
  pv:"La « cité du sel » : vieille ville perchée, remparts, ruelles à boutiques et terrasses sur la place de la République. Marché le dimanche matin. Se garer au port puis monter à pied (ça grimpe un peu).",
- bonifacio:"La claque du séjour : ville suspendue sur 70 m de falaises calcaires blanches. Au programme : haute ville, escalier du Roy d'Aragon (187 marches, vertigineux — pas pour Gus), et promenade en mer vers les grottes (~45 min, les enfants adorent). Partir tôt, c'est une journée complète.",
+ bonifacio:"La claque du séjour : ville suspendue sur 70 m de falaises calcaires blanches. Au programme : haute ville, escalier du Roy d'Aragon (187 marches, vertigineux — pas pour Gus ; ~3,50 €, 1 € pour les 6-11 ans), et promenade en mer vers les grottes (~45 min, ~20 €/adulte, les enfants adorent). Partir tôt, c'est une journée complète.",
  sartene:"« La plus corse des villes corses » selon Mérimée : granit sombre, placettes, passages voûtés, excellentes charcuteries. Combo possible avec Bonifacio en rentrant par l'Alta Rocca.",
  zonza:"Village de montagne au pied des aiguilles, porte d'entrée historique de Bavella. Quenza à 10 min. Parfait pour le goûter en terrasse au retour du col.",
  bastia:"Le plan parfait du vendredi 23 : vieux port en U entouré de hautes façades génoises, place Saint-Nicolas, citadelle Terra Nova. Déjeuner sur le vieux port puis aéroport à 20 min — le vol est à 17h50, timing royal.",
- aleria:"Colonie grecque puis romaine : musée dans le fort génois de Matra + site archéologique à ciel ouvert. LE plan pluie culturel, à 40 min. Les enfants courent dans les ruines, les grands lisent les panneaux.",
+ aleria:"Colonie grecque puis romaine : musée dans le fort génois de Matra + site archéologique à ciel ouvert. LE plan pluie culturel, à 40 min. Les enfants courent dans les ruines, les grands lisent les panneaux. En octobre : 9h-17h, ⚠️ fermé le dimanche. Entrée 4 € (réduit 3 €, gratuit -10 ans).",
  mandria:"Ancienne bergerie transformée en table corse : charcuterie maison séchant au plafond, grillades au feu de bois, cannelloni au brocciu. 4,3/5 sur Tripadvisor. LA valeur sûre du coin, à 10 min — réserver.",
  port:"Plusieurs terrasses les pieds dans l'eau au port de plaisance : poisson du jour, moules, pizzas pour les enfants. En octobre certains ferment — repérer ce qui est ouvert en passant faire les courses.",
  aubergebavella:"L'institution du col (depuis 1953) : charcuterie, omelette au brocciu et à la menthe, civet de sanglier, grande terrasse face aux aiguilles. Vérifier l'ouverture de fin octobre avant de monter.",
@@ -770,16 +770,16 @@ function blockMatch(b){
 }
 function renderCards(){
   const g=$("#grid");
-  const sorted=[...BLOCKS].sort((a,b)=>((votes[b.id]?.size||0)-(votes[a.id]?.size||0)));
+  const sorted=BLOCKS.filter(blockMatch).sort((a,b)=>((votes[b.id]?.size||0)-(votes[a.id]?.size||0)));
   g.innerHTML=sorted.map(b=>{
     const c=CATS[b.cat],n=votes[b.id]?.size||0,mine=me&&votes[b.id]?.has(me);
     const who=n?[...votes[b.id]].map(v=>(CREW.find(x=>x.id===v)||{a:"❤️"}).a).join(" "):"";
-    return `<div class="card ${blockMatch(b)?"":"dim"}" draggable="true" data-bid="${b.id}" style="--cc:${c.c}">
+    return `<div class="card" draggable="true" data-bid="${b.id}" style="--cc:${c.c}">
       <span class="emo">${b.e}</span>
       <div class="cat-tag">${c.e} ${c.l}</div>
       <h3>${b.t}</h3>
       <p>${b.d}</p>
-      <div class="meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min"}</span><span>⏱ ${b.dur}</span></div>
+      <div class="meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min"}</span><span>⏱ ${b.dur}</span>${b.note?`<span>⭐ ${String(b.note).replace(".",",")}</span>`:""}${b.price?`<span>${b.price}</span>`:""}</div>
       <div class="badges">${(b.b||[]).map(x=>`<span class="badge">${BADGES[x]}</span>`).join("")}</div>
       <button class="morelink" data-more="${b.id}">En savoir plus ›</button>
       <div class="card-foot">
@@ -810,7 +810,8 @@ function renderLeaderboard(){
       <span class="pt">${x.b.t}</span><span class="pv">${x.n} vote${x.n>1?"s":""}</span>
       <span class="pa">${av}</span></div>`}).join("");
   $$("#podium .pod").forEach(p=>p.onclick=()=>{
-    const card=$(`#grid .card[data-bid="${p.dataset.goto}"]`);
+    let card=$(`#grid .card[data-bid="${p.dataset.goto}"]`);
+    if(!card){filterCat=null;filterWx=null;renderFilters();renderCards();card=$(`#grid .card[data-bid="${p.dataset.goto}"]`)}
     if(card){card.scrollIntoView({behavior:"smooth",block:"center"});
       card.animate([{boxShadow:"0 0 0 4px var(--gold)",offset:.2},{boxShadow:"0 0 0 0 transparent"}],{duration:1800})}
   });
@@ -870,10 +871,11 @@ function openMore(bid){
     ${IMG[b.id]?`<div class="more-imgwrap"><img class="more-img" src="${IMG[b.id].u}" alt="${b.t}" loading="lazy"
       onerror="this.parentNode.style.display='none'">
       <a class="more-credit" href="${IMG[b.id].p}" target="_blank" rel="noopener">📷 Wikimedia Commons</a></div>`:""}
-    <div class="more-meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min de la villa"}</span><span>⏱ ${b.dur}</span>${n?`<span>❤️ ${n} vote${n>1?"s":""}</span>`:""}</div>
+    <div class="more-meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min de la villa"}</span><span>⏱ ${b.dur}</span>${b.note?`<span>⭐ ${String(b.note).replace(".",",")} Google</span>`:""}${b.price?`<span>💶 ${b.price}</span>`:""}${n?`<span>❤️ ${n} vote${n>1?"s":""}</span>`:""}</div>
     <div class="more-txt">${MORE[b.id]||b.d}</div>
     <div class="badges" style="margin-top:12px">${(b.b||[]).map(x=>`<span class="badge">${BADGES[x]}</span>`).join("")}</div>
     <div class="more-actions">
+      ${b.tel?`<a class="maps" style="background:linear-gradient(135deg,#16a34a,#15803d)" href="tel:${b.tel.replace(/ /g,"")}">📞 ${b.tel}</a>`:""}
       <a class="maps" href="${maps}" target="_blank" rel="noopener">🗺️ Voir sur Maps</a>
       <button class="mini" id="moreVote">${mine?"❤️ Voté !":"🤍 Voter"}</button>
       <button class="mini" id="morePlan">📅 Planifier</button>
