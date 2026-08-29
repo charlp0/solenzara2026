@@ -123,8 +123,30 @@ button{font-family:inherit;cursor:pointer}
 .sec-title .bar{display:inline-block;width:38px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lagoon2),var(--lagoon))}
 .sec-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
 
+/* ══════════════════ LEADERBOARD ══════════════════ */
+.lb-title{font-family:'Fraunces',serif;font-weight:900;font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.podium{display:flex;align-items:flex-start;gap:10px}
+.pod{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:13px 8px 11px;
+  text-align:center;cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;display:flex;flex-direction:column;align-items:center;gap:3px;
+  animation:pbIn .5s cubic-bezier(.2,.8,.2,1) both}
+.pod:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.pod .medal{font-size:23px;line-height:1}
+.pod .pe{font-size:26px;line-height:1.2}
+.pod .pt{font-family:'Fraunces',serif;font-weight:900;font-size:13px;line-height:1.2}
+.pod .pv{font-size:11px;color:var(--muted);font-weight:700}
+.pod .pa{font-size:12px;letter-spacing:2px;min-height:16px}
+.pod.p1{order:2;border-color:var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 15%,var(--card)),var(--card))}
+.pod.p1::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}100%{left:140%}}
+.pod.p2{order:1;margin-top:16px;animation-delay:.08s}
+.pod.p3{order:3;margin-top:26px;animation-delay:.16s}
+@media(max-width:640px){.pod .pt{font-size:11px}.pod .medal{font-size:19px}.pod .pe{font-size:21px}.pod .pa{font-size:10px}}
+
 /* ══════════════════ FILTERS ══════════════════ */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;position:sticky;top:108px;z-index:800;
+:root{--ftop:62px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;position:sticky;top:calc(var(--ftop) + var(--dock,0px));z-index:800;
   background:color-mix(in srgb,var(--sand) 85%,transparent);backdrop-filter:blur(10px);padding:10px 0;border-radius:14px}
 .chip{border:1.5px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;
   padding:7px 14px;border-radius:99px;transition:all .22s}
@@ -165,6 +187,27 @@ button{font-family:inherit;cursor:pointer}
   padding:7px 13px;border-radius:99px;transition:all .22s}
 .addbtn:hover{background:var(--cc);color:#fff;transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--cc) 40%,transparent)}
 .voters{font-size:10.5px;color:var(--muted);margin-top:6px;min-height:14px}
+.morelink{border:none;background:none;color:var(--lagoon);font-size:12px;font-weight:700;padding:2px 0;margin-top:8px;
+  display:inline-block;transition:transform .2s}
+.morelink:hover{transform:translateX(3px);text-decoration:underline}
+
+/* popup en savoir plus */
+.more-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.more-head .e{font-size:44px;line-height:1;animation:pbIn .4s cubic-bezier(.2,.8,.2,1)}
+.more-head h3{font-size:22px;line-height:1.15}
+.more-imgwrap{position:relative;margin:10px 0 4px;animation:pbIn .5s cubic-bezier(.2,.8,.2,1)}
+.more-img{width:100%;max-height:250px;object-fit:cover;border-radius:14px;display:block;background:var(--sand2)}
+.more-credit{position:absolute;bottom:8px;right:10px;font-size:9.5px;color:#fff;background:rgba(0,0,0,.45);
+  padding:2px 8px;border-radius:99px;text-decoration:none;backdrop-filter:blur(4px)}
+.more-credit:hover{background:rgba(0,0,0,.7)}
+.more-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);margin:8px 0 12px}
+.more-txt{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.more-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.more-actions .maps{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:12px;font-weight:800;font-size:14px;
+  background:linear-gradient(135deg,var(--lagoon2),var(--lagoon));color:#fff;transition:transform .2s,box-shadow .2s;min-width:150px}
+.more-actions .maps:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--lagoon) 45%,transparent)}
+.more-actions .mini{border:1.5px solid var(--border);background:var(--sand2);border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;transition:all .2s}
+.more-actions .mini:hover{border-color:var(--lagoon);transform:translateY(-2px)}
 
 /* ══════════════════ PLANNING ══════════════════ */
 .plan-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
@@ -288,7 +331,8 @@ button{font-family:inherit;cursor:pointer}
   .tab{padding:8px 11px;font-size:13px;flex-shrink:0}
   .icon-btn{width:34px;height:34px;font-size:14px}
   .sync-pill{flex-shrink:0}
-  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;top:100px;padding:8px 4px;border-radius:0;
+  :root{--ftop:54px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 4px;border-radius:0;
     margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex-shrink:0}
@@ -353,6 +397,10 @@ footer .serif{font-size:16px;font-weight:700;color:var(--ink)}
   <section class="page on" id="page-idees">
     <h2 class="sec-title rv"><span class="bar"></span>Les idées de la semaine</h2>
     <p class="sec-sub rv">Vote avec ton ❤️ pour ce qui te tente, puis glisse (ou tape) les blocs dans le planning. Tout le monde voit tout.</p>
+    <div id="lb" style="display:none">
+      <div class="lb-title">🏆 Le top de la tribu</div>
+      <div class="podium" id="podium"></div>
+    </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -441,6 +489,9 @@ footer .serif{font-size:16px;font-weight:700;color:var(--ink)}
     <div class="who-grid" id="whoGrid"></div>
   </div>
 </div>
+<div class="overlay" id="moreOverlay">
+  <div class="sheet" id="moreBody"></div>
+</div>
 <div class="overlay" id="addOverlay">
   <div class="sheet">
     <h3 id="addTitle">Planifier</h3>
@@ -459,6 +510,7 @@ footer .serif{font-size:16px;font-weight:700;color:var(--ink)}
 /* ══════════════════ DATA ══════════════════ */
 const SB_URL="https://vhhmageufrcenruywawg.supabase.co";
 const SB_KEY="sb_publishable_NuRpgtxqVQ87R6K8txw57Q_oBUt4qay";
+const CHAT_ON=false; // chat « Questions à Claude » désactivé pour le moment (Charles, 30/08)
 const VILLA=[41.8125,9.4045];
 const DEPART=new Date("2026-10-17T08:25:00+02:00");
 
@@ -524,6 +576,67 @@ const BLOCKS=[
  {id:"jeux",cat:"villa",e:"🎲",t:"Soirée jeux de société",d:"La soirée classique : jeux, cartes, et mauvaise foi générale.",dur:"soirée",drive:0,wx:"rain",b:["pluie","bebe"],co:null},
 ];
 
+/* Photos des popups (Wikimedia Commons, crédit cliquable) */
+const IMG={
+ aleria:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Al%C3%A9ria_fort_Matra_et_%C3%A9glise.jpg/960px-Al%C3%A9ria_fort_Matra_et_%C3%A9glise.jpg",p:"https://commons.wikimedia.org/wiki/File:Al%C3%A9ria_fort_Matra_et_%C3%A9glise.jpg"},
+ aubergebavella:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Bavella-Massiv_Korsika.jpg/960px-Bavella-Massiv_Korsika.jpg",p:"https://commons.wikimedia.org/wiki/File:Bavella-Massiv_Korsika.jpg"},
+ bastia:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Bastia_-_Vieux_Port_-_boats_%26_rugged_houses_-_panoramio.jpg/960px-Bastia_-_Vieux_Port_-_boats_%26_rugged_houses_-_panoramio.jpg",p:"https://commons.wikimedia.org/wiki/File:Bastia_-_Vieux_Port_-_boats_%26_rugged_houses_-_panoramio.jpg"},
+ bavella:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Zonza_Bavelle_5JPG.jpg/960px-Zonza_Bavelle_5JPG.jpg",p:"https://commons.wikimedia.org/wiki/File:Zonza_Bavelle_5JPG.jpg"},
+ bombe:{u:"https://upload.wikimedia.org/wikipedia/commons/9/90/Bavella-trou-bombe.JPG",p:"https://commons.wikimedia.org/wiki/File:Bavella-trou-bombe.JPG"},
+ bonifacio:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Corsica_Bonifacio_Ville_haute_Falaises.jpg/960px-Corsica_Bonifacio_Ville_haute_Falaises.jpg",p:"https://commons.wikimedia.org/wiki/File:Corsica_Bonifacio_Ville_haute_Falaises.jpg"},
+ canella:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Beach_of_Canella%2C_Sari-Solenzara%2C_France_%2852724277338%29.jpg/960px-Beach_of_Canella%2C_Sari-Solenzara%2C_France_%2852724277338%29.jpg",p:"https://commons.wikimedia.org/wiki/File:Beach_of_Canella,_Sari-Solenzara,_France_(52724277338).jpg"},
+ cavu:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Natural_swimming_pools_at_the_river_Cavu%2C_Corsica%2C_France_%2852723811841%29.jpg/960px-Natural_swimming_pools_at_the_river_Cavu%2C_Corsica%2C_France_%2852723811841%29.jpg",p:"https://commons.wikimedia.org/wiki/File:Natural_swimming_pools_at_the_river_Cavu,_Corsica,_France_(52723811841).jpg"},
+ fautea:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Zonza_Fautea_1.jpg/960px-Zonza_Fautea_1.jpg",p:"https://commons.wikimedia.org/wiki/File:Zonza_Fautea_1.jpg"},
+ littoral:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Zonza_Fautea_1.jpg/960px-Zonza_Fautea_1.jpg",p:"https://commons.wikimedia.org/wiki/File:Zonza_Fautea_1.jpg"},
+ palombaggia:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Plage_de_Palombaggia_%28Corse-du-Sud%29.JPG/960px-Plage_de_Palombaggia_%28Corse-du-Sud%29.JPG",p:"https://commons.wikimedia.org/wiki/File:Plage_de_Palombaggia_(Corse-du-Sud).JPG"},
+ pinarello:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Pinarellu_beach.jpg/960px-Pinarellu_beach.jpg",p:"https://commons.wikimedia.org/wiki/File:Pinarellu_beach.jpg"},
+ piscines:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Die_Solenzara_Korsika.jpg/960px-Die_Solenzara_Korsika.jpg",p:"https://commons.wikimedia.org/wiki/File:Die_Solenzara_Korsika.jpg"},
+ purcaraccia:{u:"https://upload.wikimedia.org/wikipedia/commons/1/17/Purcaraccia-cascades.JPG",p:"https://commons.wikimedia.org/wiki/File:Purcaraccia-cascades.JPG"},
+ pv:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Quai_Pascal_Paoli%2C_Port_de_Porto-Vecchio%2C_corse_-_panoramio.jpg/960px-Quai_Pascal_Paoli%2C_Port_de_Porto-Vecchio%2C_corse_-_panoramio.jpg",p:"https://commons.wikimedia.org/wiki/File:Quai_Pascal_Paoli,_Port_de_Porto-Vecchio,_corse_-_panoramio.jpg"},
+ santagiulia:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Plage_de_Sta-Giulia_%288132718542%29.jpg/960px-Plage_de_Sta-Giulia_%288132718542%29.jpg",p:"https://commons.wikimedia.org/wiki/File:Plage_de_Sta-Giulia_(8132718542).jpg"},
+ sartene:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Corsica_Sartene_Place_du_Maggiu.jpg/960px-Corsica_Sartene_Place_du_Maggiu.jpg",p:"https://commons.wikimedia.org/wiki/File:Corsica_Sartene_Place_du_Maggiu.jpg"},
+ zonza:{u:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Zonza_village.jpg/960px-Zonza_village.jpg",p:"https://commons.wikimedia.org/wiki/File:Zonza_village.jpg"},
+};
+
+/* Contenu enrichi des popups « En savoir plus » */
+const MORE={
+ canella:"La crique de sable la plus proche de la villa, encaissée entre deux pointes de granit — eau limpide, pente très douce : Gus peut barboter. Le sentier depuis Cala d'Oro descend en 10-15 min à pied. Conseil : y aller le matin, elle est orientée plein est.",
+ favone:"Grande baie de sable clair avec quelques restaurants-paillotes (ouverture à vérifier en octobre). Plus grande et plus exposée que Canella — parfaite pour le paddle quand c'est calme. Parking très facile hors saison.",
+ scaffa:"Succession de petites criques aux rochers rouges au sud immédiat de Solenzara. Masque et tuba obligatoires : c'est le meilleur spot snorkeling du coin. Accès par sentiers et rochers — porte-bébé plutôt que poussette.",
+ fautea:"Plage sauvage dominée par une tour génoise restaurée (montée facile, 10 min). Vue somptueuse au coucher du soleil — LE spot photo du séjour. En réserve naturelle, souvent déserte en octobre.",
+ pinarello:"Baie en demi-lune très abritée — le bon plan si le vent s'est levé ailleurs. Petit village de bord de mer avec cafés et glacier, tour génoise sur son îlot à 200 m. Poussette ok.",
+ palombaggia:"La plage la plus célèbre de Corse : pins parasols, sable blanc, rochers roses. En octobre elle retrouve son calme — c'est exactement le moment d'y aller. Combo idéal avec Porto-Vecchio (15 min).",
+ santagiulia:"Lagon quasi fermé, eau à hauteur de genoux sur 100 m : les enfants adorent, zéro stress pour les parents. Prévoir la journée avec pique-nique, il y a de l'ombre sous les pins.",
+ bavella:"Col mythique à 1 218 m par la D268, l'une des plus belles routes de l'île (55 min de lacets — prévoir le sac pour les sensibles 😄). Au col : statue de Notre-Dame des Neiges, forêt de pins lariciu et sentiers balisés pour tous les niveaux. Il fait frais là-haut en octobre : polaires !",
+ bombe:"Depuis le col de Bavella : 1h30 aller-retour par un sentier balisé jusqu'à l'arche du « Trou de la Bombe » (u Cumpuleddu), percée de 8 m dans la falaise. Camille peut le faire en grande partie à pied, Gus en porte-bébé ; dernière montée un peu raide.",
+ piscines:"Vasques turquoise creusées dans le granit le long de la rivière Solenzara, accès quasi direct depuis la D268 (parkings vers le pont de Calzatoghju). Baignade tonique (~17° en octobre !) mais le cadre vaut le pique-nique à lui seul.",
+ cavu:"La rivière la plus famille du secteur : vasques peu profondes, grandes dalles plates pour poser les serviettes, quelques minutes de marche depuis le parking. Plus abritée (et un peu moins froide) que la Solenzara.",
+ purcaraccia:"Le canyon le plus photogénique de Corse : toboggans naturels et cascades dans un granit doré. 45 min de montée raide depuis le virage de la D268, chaussures fermées. Pour les sportifs du groupe — pas pour les petits. Ça glisse par temps humide.",
+ littoral:"Sentier du littoral autour de Fautea : maquis, criques désertes, tour génoise. Plat et bien tracé — faisable en poussette tout-terrain. Compter 1h à 1h30 selon l'humeur et les pauses cailloux.",
+ pv:"La « cité du sel » : vieille ville perchée, remparts, ruelles à boutiques et terrasses sur la place de la République. Marché le dimanche matin. Se garer au port puis monter à pied (ça grimpe un peu).",
+ bonifacio:"La claque du séjour : ville suspendue sur 70 m de falaises calcaires blanches. Au programme : haute ville, escalier du Roy d'Aragon (187 marches, vertigineux — pas pour Gus), et promenade en mer vers les grottes (~45 min, les enfants adorent). Partir tôt, c'est une journée complète.",
+ sartene:"« La plus corse des villes corses » selon Mérimée : granit sombre, placettes, passages voûtés, excellentes charcuteries. Combo possible avec Bonifacio en rentrant par l'Alta Rocca.",
+ zonza:"Village de montagne au pied des aiguilles, porte d'entrée historique de Bavella. Quenza à 10 min. Parfait pour le goûter en terrasse au retour du col.",
+ bastia:"Le plan parfait du vendredi 23 : vieux port en U entouré de hautes façades génoises, place Saint-Nicolas, citadelle Terra Nova. Déjeuner sur le vieux port puis aéroport à 20 min — le vol est à 17h50, timing royal.",
+ aleria:"Colonie grecque puis romaine : musée dans le fort génois de Matra + site archéologique à ciel ouvert. LE plan pluie culturel, à 40 min. Les enfants courent dans les ruines, les grands lisent les panneaux.",
+ mandria:"Ancienne bergerie transformée en table corse : charcuterie maison séchant au plafond, grillades au feu de bois, cannelloni au brocciu. 4,3/5 sur Tripadvisor. LA valeur sûre du coin, à 10 min — réserver.",
+ port:"Plusieurs terrasses les pieds dans l'eau au port de plaisance : poisson du jour, moules, pizzas pour les enfants. En octobre certains ferment — repérer ce qui est ouvert en passant faire les courses.",
+ aubergebavella:"L'institution du col (depuis 1953) : charcuterie, omelette au brocciu et à la menthe, civet de sanglier, grande terrasse face aux aiguilles. Vérifier l'ouverture de fin octobre avant de monter.",
+ pierrot:"Auberge légendaire du plateau de Quenza : menu unique gargantuesque (charcuterie, beignets, cabri…), déco chargée de souvenirs, patron haut en couleur. Une expérience plus qu'un repas — réservation indispensable.",
+ pvdiner:"Les ruelles de la vieille ville le soir, sans la foule de l'été : belles tables et bars à vin (les planches corses d'A Cantina di l'Orriu, entre autres). Ambiance douce d'octobre.",
+ apero:"Le rituel du séjour : Pietra, Cap Corse Mattei, jus de myrte, canistrelli et charcuterie sur les rochers plats devant la villa, face au soleil qui descend (~18h40). Gratuit, magique, zéro voiture.",
+ kayak:"La côte des Nacres entre Canella et Favone est un terrain de jeu idéal : criques accessibles seulement par la mer, eau translucide. Location kayak/paddle à Solenzara ou Favone — vérifier qui est encore ouvert en octobre.",
+ bateau:"Sorties depuis le port de Solenzara le long de la côte des Nacres : grottes, tours génoises, arrêt baignade. En octobre les sorties dépendent de la météo et du remplissage — appeler avant. Gilets enfants fournis.",
+ tresor:"Les grands préparent 6-8 énigmes cachées dans les rochers de Cala d'Oro, les petits cherchent le trésor : canistrelli + pièces en chocolat. Budget zéro, souvenir garanti.",
+ marche:"Tour du village de Solenzara : église Saint-Paul, port, épiceries corses. Mission officielle des enfants : choisir le fromage et la confiture de figue. Glace au port en récompense.",
+ charcut:"La liste : coppa, lonzu, prisuttu, saucisson de sanglier, brocciu frais (il revient en octobre !), tomme de brebis, canistrelli, confiture de figue, farine de châtaigne. Chez les producteurs entre Solenzara et Porto-Vecchio.",
+ torraccia:"Domaine pionnier du bio en Corse (1964), à Lecci sur la route de Porto-Vecchio : rouges de garde, blancs de vermentinu. Dégustation à la cave — appeler pour les horaires d'octobre.",
+ courses:"Le plan logistique : la team Paris atterrit à 10h, gros plein en descendant de Bastia (le SPAR de Ghisonaccia sur la route est le plus grand) avant l'arrivée de la team Bordeaux à 16h35.",
+ piscine:"Le programme officiel du jour off : piscine (courageux, on est en octobre 😄), transats, sieste générale à 14h, tournoi de plongeons à 16h, apéro à 18h30. Aucune voiture ne sera démarrée ce jour-là.",
+ grassemat:"Pain frais de Solenzara ou pancakes, café long, personne ne regarde l'heure. Les vacances commencent vraiment le premier matin sans réveil.",
+ jeux:"La valise à prévoir : Uno, 6 qui prend, Dobble (jouable avec Camille), un tarot pour les grands. Le perdant fait la vaisselle du lendemain.",
+};
+
 const DAYS=[
  {id:"sam17",n:"Samedi",d:"17 oct",sun:"18:44"},
  {id:"dim18",n:"Dimanche",d:"18 oct",sun:"18:42"},
@@ -566,7 +679,7 @@ async function syncPull(){
       sb("corse_votes?select=block_id,voter"),
       sb("corse_planning?select=id,block_id,day,slot,added_by"),
       sb("corse_blocks_extra?select=id,data"),
-      sb("corse_chat?select=id,author,role,text,created_at&order=created_at.asc&limit=200")]);
+      CHAT_ON?sb("corse_chat?select=id,author,role,text,created_at&order=created_at.asc&limit=200"):Promise.resolve([])]);
     votes={};v.forEach(r=>{(votes[r.block_id]??=new Set()).add(r.voter)});
     plan=p; chat=c; sbOK=true;
     // blocs ajoutés à distance par Claude → fusion dans les idées
@@ -668,17 +781,38 @@ function renderCards(){
       <p>${b.d}</p>
       <div class="meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min"}</span><span>⏱ ${b.dur}</span></div>
       <div class="badges">${(b.b||[]).map(x=>`<span class="badge">${BADGES[x]}</span>`).join("")}</div>
+      <button class="morelink" data-more="${b.id}">En savoir plus ›</button>
       <div class="card-foot">
         <button class="heart ${mine?"mine":""}" data-vote="${b.id}"><span class="h-ico">${mine?"❤️":"🤍"}</span>${n||""}</button>
         <button class="addbtn" data-add="${b.id}">+ Planifier</button>
       </div>
       <div class="voters">${who}</div>
     </div>`}).join("");
+  $$("#grid .morelink").forEach(m=>m.onclick=e=>{e.stopPropagation();openMore(m.dataset.more)});
   $$("#grid .heart").forEach(h=>h.onclick=e=>{e.stopPropagation();h.classList.add("burst");voteToggle(h.dataset.vote)});
   $$("#grid .addbtn").forEach(a=>a.onclick=e=>{e.stopPropagation();openAdd(a.dataset.add)});
   $$("#grid .card").forEach(c=>{
     c.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain","new:"+c.dataset.bid);c.classList.add("dragging")});
     c.addEventListener("dragend",()=>c.classList.remove("dragging"));
+    c.addEventListener("click",e=>{if(e.target.closest("button"))return;openMore(c.dataset.bid)});
+  });
+  renderLeaderboard();
+}
+function renderLeaderboard(){
+  const box=$("#lb"),el=$("#podium");if(!el)return;
+  const top=BLOCKS.map(b=>({b,n:votes[b.id]?.size||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,3);
+  if(!top.length){box.style.display="none";return}
+  box.style.display="block";
+  el.innerHTML=top.map((x,i)=>{
+    const av=[...votes[x.b.id]].map(v=>(CREW.find(c=>c.id===v)||{a:"❤️"}).a).slice(0,9).join("");
+    return `<div class="pod p${i+1}" data-goto="${x.b.id}">
+      <span class="medal">${["🥇","🥈","🥉"][i]}</span><span class="pe">${x.b.e}</span>
+      <span class="pt">${x.b.t}</span><span class="pv">${x.n} vote${x.n>1?"s":""}</span>
+      <span class="pa">${av}</span></div>`}).join("");
+  $$("#podium .pod").forEach(p=>p.onclick=()=>{
+    const card=$(`#grid .card[data-bid="${p.dataset.goto}"]`);
+    if(card){card.scrollIntoView({behavior:"smooth",block:"center"});
+      card.animate([{boxShadow:"0 0 0 4px var(--gold)",offset:.2},{boxShadow:"0 0 0 0 transparent"}],{duration:1800})}
   });
 }
 
@@ -722,6 +856,31 @@ function renderPlan(){
     p.addEventListener("click",e=>{if(e.target.dataset.del)return;openAdd(null,p.dataset.pid)});
   });
   $$(".pb .x").forEach(x=>x.onclick=e=>{e.stopPropagation();planDel(x.dataset.del)});
+}
+
+/* popup en savoir plus */
+function openMore(bid){
+  const b=BLOCKS.find(x=>x.id===bid);if(!b)return;
+  const c=CATS[b.cat],n=votes[b.id]?.size||0,mine=me&&votes[b.id]?.has(me);
+  const maps=b.co?`https://www.google.com/maps/search/?api=1&query=${b.co[0]},${b.co[1]}`
+    :`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.t+" Corse")}`;
+  $("#moreBody").innerHTML=`
+    <div class="cat-tag" style="--cc:${c.c};color:${c.c}">${c.e} ${c.l}</div>
+    <div class="more-head"><span class="e">${b.e}</span><h3>${b.t}</h3></div>
+    ${IMG[b.id]?`<div class="more-imgwrap"><img class="more-img" src="${IMG[b.id].u}" alt="${b.t}" loading="lazy"
+      onerror="this.parentNode.style.display='none'">
+      <a class="more-credit" href="${IMG[b.id].p}" target="_blank" rel="noopener">📷 Wikimedia Commons</a></div>`:""}
+    <div class="more-meta"><span>${b.drive===0?"🚶 sur place":"🚗 "+b.drive+" min de la villa"}</span><span>⏱ ${b.dur}</span>${n?`<span>❤️ ${n} vote${n>1?"s":""}</span>`:""}</div>
+    <div class="more-txt">${MORE[b.id]||b.d}</div>
+    <div class="badges" style="margin-top:12px">${(b.b||[]).map(x=>`<span class="badge">${BADGES[x]}</span>`).join("")}</div>
+    <div class="more-actions">
+      <a class="maps" href="${maps}" target="_blank" rel="noopener">🗺️ Voir sur Maps</a>
+      <button class="mini" id="moreVote">${mine?"❤️ Voté !":"🤍 Voter"}</button>
+      <button class="mini" id="morePlan">📅 Planifier</button>
+    </div>`;
+  $("#moreVote").onclick=()=>{voteToggle(bid);openMore(bid)};
+  $("#morePlan").onclick=()=>{$("#moreOverlay").classList.remove("on");openAdd(bid)};
+  $("#moreOverlay").classList.add("on");
 }
 
 /* add sheet (tap flow, mobile-friendly) */
@@ -772,6 +931,7 @@ function dockOpen(o){
     setTimeout(()=>{const b=$("#chatMsgs");b.scrollTop=b.scrollHeight},480)}
 }
 function renderChat(){
+  if(!CHAT_ON)return;
   const box=$("#chatMsgs");if(!box)return;
   if(!sbOK){box.innerHTML=`<div class="chat-empty">🔌 Le chat s'activera dès que Supabase sera branché.</div>`;$("#chatSend").disabled=true;return}
   $("#chatSend").disabled=false;
@@ -798,7 +958,7 @@ async function chatSend(){
     await sb("corse_chat",{method:"POST",body:JSON.stringify({id:row.id,author:row.author,role:"user",text:row.text})});
     // mode temps réel si l'Edge Function existe un jour (sinon Claude lit le matin)
     try{
-      const r=await fetch(SB_URL+"/functions/v1/corse-claude",{method:"POST",headers:sbHead,body:JSON.stringify({question:row.text,author:me})});
+      const r=await fetch(SB_URL+"/functions/v1/corse-claude",{method:"POST",headers:sbHead,body:JSON.stringify({question:row.text,author:me,id:row.id})});
       if(r.ok){const j=await r.json();if(j.answer){chat.push({id:uid(),author:"claude",role:"claude",text:j.answer});renderChat()}
         $("#chatMode").textContent="⚡ Claude répond en direct";}
     }catch(e){}
@@ -859,11 +1019,14 @@ function initMap(){
   renderFilters();
   await syncPull();
   renderCards();renderPlan();renderChat();updateMe();revealInit();
-  $("#chatSend").onclick=chatSend;
-  $("#chatText").addEventListener("keydown",e=>{if(e.key==="Enter")chatSend()});
-  $("#chatText").addEventListener("focus",()=>dockOpen(true));
-  $("#chatToggle").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
-  $("#chatIco").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
+  if(CHAT_ON){
+    $("#chatSend").onclick=chatSend;
+    $("#chatText").addEventListener("keydown",e=>{if(e.key==="Enter")chatSend()});
+    $("#chatText").addEventListener("focus",()=>dockOpen(true));
+    $("#chatToggle").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
+    $("#chatIco").onclick=()=>dockOpen(!$("#chatDock").classList.contains("open"));
+  }else{$("#chatDock").style.display="none"}
+  if(CHAT_ON)document.documentElement.style.setProperty("--dock","46px");
   if(!me)setTimeout(askWho,1600);
   let tickN=0;
   setInterval(async()=>{
